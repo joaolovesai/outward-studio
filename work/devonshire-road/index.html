@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devonshire Road Plumbing &amp; Heating (concept website)</title>
+  <meta name="description" content="Concept website by Outward Studio for a fictional East London plumber. Not a real business.">
+
+  <!-- This is a made-up business, so ask search engines not to list it -->
+  <meta name="robots" content="noindex">
+
+  <!-- One font: Archivo, loaded from Google Fonts (nothing to install).
+       The "wdth" part lets headlines be set slightly wider for a sturdier look. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <!-- 020 7946 0123 is an Ofcom number reserved for TV and film, so it never reaches a real person -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="#top">
+        <span class="wordmark__name">Devonshire Road</span>
+        <span class="wordmark__trade">Plumbing &amp; Heating</span>
+      </a>
+      <a class="button button--orange button--small" href="tel:+442079460123">020 7946 0123</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO (photo with charcoal overlay) ============ -->
+    <section class="hero" id="top">
+      <!-- Background photo: decorative, so alt is empty. The charcoal overlay is in styles.css -->
+      <img class="hero__bg" src="images/hero.jpg" alt="" width="2000" height="1500" fetchpriority="high">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1>
+            <span class="hero__line">Boilers. Leaks.</span>
+            <span class="hero__line">Bathrooms.</span>
+            <span class="hero__line hero__line--orange">Sorted properly.</span>
+          </h1>
+          <p class="hero__sub">Plumbing &amp; heating across Leyton and Walthamstow. Fast, tidy, local work, with upfront prices before anything starts.</p>
+          <div class="hero__actions">
+            <a class="button button--orange button--large" id="hero-call" href="tel:+442079460123">Call Johnny</a>
+            <a class="button button--outline button--large" href="https://wa.me/442079460123">WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Orange call box: laptops and up only (phones get the call bar) -->
+        <div class="hero__side">
+          <a class="callbox" href="tel:+442079460123">
+            <span class="callbox__label">Call Johnny direct</span>
+            <span class="callbox__number">020 7946 0123</span>
+            <span class="callbox__note">Same-day call-outs across E10, E17, E15</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES STRIP (orange) ============ -->
+    <div class="strip" aria-label="Services">
+      <ul class="container strip__list">
+        <li>Boiler repair</li>
+        <li>Servicing</li>
+        <li>Leaks &amp; emergencies</li>
+        <li>Bathroom fitting</li>
+        <li>Radiators</li>
+      </ul>
+    </div>
+
+    <!-- ============ STATS (plain, not animated) ============ -->
+    <section class="stats" aria-label="Why call Johnny">
+      <ul class="container stats__list">
+        <li><strong>15+ years</strong> on the tools</li>
+        <li><strong>Gas Safe</strong> registered engineer</li>
+        <li><strong>No call-out</strong> fee, ever</li>
+        <li><strong>5.0 on Google</strong> (sample)</li>
+        <li><strong>Local</strong> to E10 / E17</li>
+      </ul>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <h2 id="services-title">What Johnny does</h2>
+        <ol class="services">
+          <li class="service">
+            <span class="service__num">01</span>
+            <h3>Boiler repair &amp; servicing</h3>
+            <p>No hot water, pressure dropping, error codes. Repairs and yearly services for most makes, with a written report.</p>
+            <ul class="tags"><li>Leyton</li><li>Walthamstow</li></ul>
+          </li>
+          <li class="service">
+            <span class="service__num">02</span>
+            <h3>Leaks &amp; emergencies</h3>
+            <p>Burst pipes, dripping ceilings and toilets that won't stop running. Same-day call-outs when it can't wait.</p>
+            <ul class="tags"><li>Stratford</li><li>Leytonstone</li></ul>
+          </li>
+          <li class="service">
+            <span class="service__num">03</span>
+            <h3>Bathroom fitting</h3>
+            <p>A new suite or a full refit, tiled and finished, with one person responsible from the first visit to the last.</p>
+            <ul class="tags"><li>Walthamstow</li><li>Leytonstone</li></ul>
+          </li>
+          <li class="service">
+            <span class="service__num">04</span>
+            <h3>Radiators &amp; heating</h3>
+            <p>Cold radiators, power flushes, new valves and thermostats, and moving or adding radiators.</p>
+            <ul class="tags"><li>Leyton</li><li>Stratford</li></ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ RECENT JOBS ============ -->
+    <section class="section section--rule" id="jobs" aria-labelledby="jobs-title">
+      <div class="container">
+        <h2 id="jobs-title">Recent jobs</h2>
+        <p class="sample-note">Sample jobs, stock photos</p>
+        <!-- Photos are cropped to the same shape in styles.css (.job__img) -->
+        <ul class="jobs">
+          <li class="job">
+            <img class="job__img" src="images/job-1.jpg" alt="Gloved hands working on the inside of a combi boiler" width="1200" height="800" loading="lazy">
+            <p>Combi boiler swap, Leyton</p>
+          </li>
+          <li class="job">
+            <img class="job__img" src="images/job-2.jpg" alt="Finished shower room with glass screen and wall-hung basin" width="1200" height="801" loading="lazy">
+            <p>Bathroom refit, Walthamstow</p>
+          </li>
+          <li class="job">
+            <img class="job__img job__img--pipe" src="images/job-3.jpg" alt="Plumber fixing the waste pipe under a kitchen sink" width="910" height="1200" loading="lazy">
+            <p>Burst pipe under a kitchen sink, Stratford</p>
+          </li>
+          <li class="job">
+            <img class="job__img job__img--low" src="images/job-4.jpg" alt="White column radiator under a tall window" width="801" height="1200" loading="lazy">
+            <p>New radiators and valves, Leytonstone</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS (sample) ============ -->
+    <section class="section section--grey" id="reviews" aria-labelledby="reviews-title">
+      <!-- One star shape, reused five times in each review -->
+      <svg width="0" height="0" class="sr-only" aria-hidden="true">
+        <symbol id="star" viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></symbol>
+      </svg>
+      <div class="container">
+        <h2 id="reviews-title">What customers say</h2>
+        <p class="sample-note">Sample reviews</p>
+        <ul class="reviews">
+          <li class="review">
+            <p class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></p>
+            <blockquote>"Came out the same afternoon our boiler packed in. Gave us the price first and stuck to it."</blockquote>
+            <p class="review__who">Sarah, Leyton</p>
+          </li>
+          <li class="review">
+            <p class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></p>
+            <blockquote>"Tidy, quick, and explained everything as he went. The bathroom looks brilliant."</blockquote>
+            <p class="review__who">Dev, Walthamstow</p>
+          </li>
+          <li class="review">
+            <p class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></p>
+            <blockquote>"Found a leak two other plumbers missed. Fair price and no call-out fee."</blockquote>
+            <p class="review__who">Maria, Leytonstone</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AREAS ============ -->
+    <section class="section" id="areas" aria-labelledby="areas-title">
+      <div class="container areas">
+        <h2 id="areas-title">Areas covered</h2>
+        <ul class="areas__list">
+          <li><strong>Leyton</strong> E10</li>
+          <li><strong>Walthamstow</strong> E17</li>
+          <li><strong>Stratford</strong> E15</li>
+          <li><strong>Leytonstone</strong> E11</li>
+        </ul>
+        <p class="areas__note">Just outside these? Call and ask. If Johnny can't get to you, he'll say so straight away.</p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT (charcoal) ============ -->
+    <section class="section section--dark" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <div class="contact__direct">
+          <h2 id="contact-title">Get Johnny out</h2>
+          <p>Calling is quickest. Tell him what's wrong and your postcode, and he'll give you a time and a price.</p>
+          <div class="contact__buttons">
+            <a class="button button--orange button--large" href="tel:+442079460123">Call 020 7946 0123</a>
+            <a class="button button--outline button--large" href="https://wa.me/442079460123">WhatsApp Johnny</a>
+          </div>
+          <p class="contact__hours">Monday to Saturday, 7am to 7pm. Emergencies any time.</p>
+        </div>
+
+        <!-- DEMO FORM: this concept has no backend, so the form sends nothing.
+             The small script at the bottom of the page shows a "demo only" message instead. -->
+        <form class="form" id="demo-form" action="#" method="post" novalidate>
+          <h3>Or send a message</h3>
+          <p class="form__demo">Demo form: this is a concept site, so nothing is sent.</p>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="postcode">Postcode</label>
+            <input id="postcode" name="postcode" type="text" autocomplete="postal-code" placeholder="e.g. E10 5AB">
+          </div>
+          <div class="field">
+            <label for="problem">What's the problem?</label>
+            <textarea id="problem" name="problem" rows="3"></textarea>
+          </div>
+          <button class="button button--orange" type="submit">Send message</button>
+          <p class="form__status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__name">Devonshire Road Plumbing &amp; Heating</p>
+      <p>Leyton, Walthamstow, Stratford and Leytonstone.</p>
+      <p class="site-footer__concept">Concept website by <a href="../../index.html">Outward Studio</a>. Not a real business.</p>
+    </div>
+  </footer>
+
+  <!-- Phones only: call bar fixed to the bottom of the screen -->
+  <a class="callbar" href="tel:+442079460123">
+    <span>Call Johnny</span>
+    <span class="callbar__number">020 7946 0123</span>
+  </a>
+
+  <script>
+    // Phone call bar: hidden while the hero's own "Call Johnny" button is on screen,
+    // slides up once you scroll past it. Without JavaScript it simply always shows.
+    (function () {
+      var bar = document.querySelector('.callbar');
+      var heroCall = document.getElementById('hero-call');
+      if (!bar || !heroCall || !('IntersectionObserver' in window)) return;
+      // Start hidden straight away, so the bar never flashes over the hero on load
+      bar.classList.add('is-hidden');
+      bar.setAttribute('aria-hidden', 'true');
+      bar.tabIndex = -1;
+      new IntersectionObserver(function (entries) {
+        var heroVisible = entries[0].isIntersecting;
+        bar.classList.toggle('is-hidden', heroVisible);
+        bar.setAttribute('aria-hidden', heroVisible ? 'true' : 'false');
+        bar.tabIndex = heroVisible ? -1 : 0;
+      }).observe(heroCall);
+    })();
+
+    // Demo form: stop it sending, and explain that it's a concept.
+    document.getElementById('demo-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      document.getElementById('form-status').textContent =
+        'This is a demo form on a concept website, so nothing was sent.';
+    });
+  </script>
+
+</body>
+</html>
