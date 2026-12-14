@@ -10,13 +10,18 @@
   --ink: #1B2430;          /* charcoal navy */
   --orange: #FF6B1A;       /* safety orange */
   --white: #FFFFFF;
-  --grey: #EEEBE6;         /* light warm grey */
+  --paper: #F2ECDF;        /* warm job-sheet paper: the page background */
+  --card: #FBF8F1;         /* lighter paper for cards and prints */
+  --grey: #E6DECD;         /* deeper paper for the reviews band */
+  --orange-deep: #C24E0C;  /* burnt orange, only for the shape behind the call box */
 
-  --ink-soft: color-mix(in srgb, var(--ink) 76%, var(--white));
-  --line: color-mix(in srgb, var(--ink) 16%, var(--white));
+  --ink-soft: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 18%, var(--paper));
   --line-dark: color-mix(in srgb, var(--white) 22%, var(--ink));
 
-  --font: "Archivo", system-ui, sans-serif;
+  --font: "Work Sans", system-ui, sans-serif;  /* loaded at 400 and 500 only */
+  --font-display: "Alfa Slab One", Rockwell, Georgia, serif;  /* only has one weight: always set 400 */
+  --font-marker: "Permanent Marker", "Comic Sans MS", cursive;  /* stickers only */
 
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -52,7 +57,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--ink);
-  background: var(--white);
+  background: var(--paper);
   caret-color: var(--ink);
   accent-color: var(--orange);
 }
@@ -66,10 +71,10 @@ html { scrollbar-color: var(--ink) var(--grey); }
 
 h1, h2, h3 {
   margin: 0;
-  font-weight: 800;
-  font-stretch: 112%;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
   text-wrap: balance;
 }
 
@@ -106,7 +111,7 @@ a {
   z-index: 20;
   background: var(--orange);
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 500;
   padding: var(--space-1) var(--space-2);
 }
 .skip-link:focus { top: 1rem; }
@@ -122,8 +127,7 @@ a {
   border: 2px solid transparent;
   border-radius: var(--radius);
   font: inherit;
-  font-weight: 800;
-  font-stretch: 108%;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
@@ -161,6 +165,7 @@ a {
   padding: 0.5rem 0.875rem;
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 
@@ -186,9 +191,10 @@ a {
 }
 
 .wordmark__name {
-  font-weight: 800;
-  font-stretch: 112%;
+  font-family: var(--font-display);
+  font-weight: 400;
   font-size: 1.125rem;
+  line-height: 1.1;
 }
 
 .wordmark__trade {
@@ -232,11 +238,10 @@ a {
   gap: var(--space-4);
 }
 
-/* Sized so each of the three lines stays on one line, phone to laptop */
+/* Signwriter slab, sized so each of the three lines stays on one line, phone to laptop */
 .hero h1 {
-  font-size: clamp(2rem, 9.6vw, 4.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.875rem, 10.4vw, 4.5rem);
+  line-height: 1.02;
 }
 
 .hero__line {
@@ -261,12 +266,24 @@ a {
 /* Orange call box column: hidden on phones and tablets */
 .hero__side {
   display: none;
-  gap: var(--space-2);
+  position: relative;
   align-content: start;
+  margin-top: var(--space-2);
+}
+
+/* Burnt-orange sheet peeking out from behind the call box's top-left corner,
+   turned the other way so it reads as a second sheet, not a shadow */
+.callbox__shape {
+  position: absolute;
+  inset: -0.875rem 1.25rem 1rem -0.875rem;
+  background: var(--orange-deep);
+  border-radius: var(--radius);
+  rotate: -4deg;
 }
 
 /* The orange "Call Johnny direct" box */
 .callbox {
+  position: relative;  /* sits above the shape */
   display: grid;
   gap: 0.25rem;
   padding: var(--space-3);
@@ -279,16 +296,15 @@ a {
 .callbox:hover { background: var(--white); }
 
 .callbox__label {
-  font-weight: 700;
+  font-weight: 500;
   font-size: 1.0625rem;
 }
 
 .callbox__number {
-  font-weight: 800;
-  font-stretch: 112%;
-  font-size: clamp(2.25rem, 9vw, 3rem);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 3.4vw, 2.625rem);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -312,8 +328,10 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem 1.5rem;
-  font-weight: 800;
-  font-stretch: 108%;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.2;
 }
 
 .strip__list li {
@@ -349,10 +367,10 @@ a {
 .stats__list strong {
   display: block;
   color: var(--ink);
-  font-weight: 800;
-  font-stretch: 108%;
+  font-family: var(--font-display);
+  font-weight: 400;
   font-size: 1.375rem;
-  line-height: 1.15;
+  line-height: 1.1;
 }
 
 .stats__list li:last-child { grid-column: 1 / -1; }
@@ -364,7 +382,7 @@ a {
 }
 
 .section h2 {
-  font-size: clamp(2rem, 7vw, 3rem);
+  font-size: clamp(2rem, 8vw, 3.25rem);
   margin-bottom: var(--space-4);
 }
 
@@ -396,7 +414,8 @@ a {
   flex-direction: column;
   gap: var(--space-2);
   padding: 1.75rem;
-  background: var(--grey);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
@@ -405,14 +424,14 @@ a {
   padding: 0.25rem 0.5rem;
   background: var(--orange);
   color: var(--ink);
-  font-weight: 800;
-  font-stretch: 112%;
-  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.125rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
-.service h3 { font-size: 1.5rem; }
+.service h3 { font-size: 1.375rem; }
 
 .service p {
   color: var(--ink-soft);
@@ -430,9 +449,9 @@ a {
 
 .tags li {
   padding: 0.25rem 0.5rem;
-  background: var(--white);
+  background: var(--paper);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
@@ -442,9 +461,33 @@ a {
 .jobs {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0.5rem 0.25rem;
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4) var(--space-3);
+}
+
+/* Each job is a photo "print": paper border, soft shadow, turned slightly.
+   It straightens when you point at it. */
+.job {
+  padding: 0.625rem 0.625rem 0.875rem;
+  background: var(--card);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--ink) 18%, transparent),
+    0 12px 24px -10px color-mix(in srgb, var(--ink) 40%, transparent);
+  rotate: -1.6deg;
+  transition: rotate 260ms cubic-bezier(0.22, 1, 0.36, 1), scale 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.job:nth-child(2) { rotate: 1.2deg; }
+.job:nth-child(3) { rotate: -0.8deg; }
+.job:nth-child(4) { rotate: 1.8deg; }
+
+/* Only on devices with a real pointer, so a tap on a phone doesn't leave a print stuck straight */
+@media (hover: hover) {
+  .job:hover {
+    rotate: 0deg;
+    scale: 1.02;
+  }
 }
 
 /* Every job photo cropped to the same 4:3 shape */
@@ -454,7 +497,7 @@ a {
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 2px;
   background: var(--grey);
 }
 
@@ -464,7 +507,7 @@ a {
 
 .job p {
   margin-top: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 
@@ -489,7 +532,7 @@ a {
   align-content: start;
   gap: 0.75rem;
   padding: var(--space-3);
-  background: var(--white);
+  background: var(--card);
   border-radius: var(--radius);
 }
 
@@ -518,7 +561,7 @@ a {
 .review blockquote {
   margin: 0;
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   max-width: 34ch;
 }
@@ -548,10 +591,22 @@ a {
 .areas__list strong {
   display: block;
   color: var(--ink);
-  font-weight: 800;
-  font-stretch: 108%;
+  font-family: var(--font-display);
+  font-weight: 400;
   font-size: 1.375rem;
+  line-height: 1.1;
 }
+
+/* Heading with the sticker beside it */
+.areas__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.areas__head h2 { margin-bottom: 0; }
 
 .areas__note {
   margin-top: var(--space-3);
@@ -586,7 +641,7 @@ a {
   display: grid;
   gap: var(--space-3);
   padding: var(--space-3);
-  background: var(--white);
+  background: var(--card);
   color: var(--ink);
   border-radius: var(--radius);
 }
@@ -599,7 +654,7 @@ a {
 }
 
 .field label {
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.9375rem;
 }
 
@@ -644,7 +699,7 @@ a {
 }
 
 .form__status {
-  font-weight: 600;
+  font-weight: 500;
 }
 .form__status:empty { display: none; }
 
@@ -666,9 +721,10 @@ a {
 }
 
 .site-footer__name {
-  font-weight: 800;
-  font-stretch: 112%;
-  font-size: 1.125rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.1;
 }
 
 .site-footer__concept {
@@ -693,8 +749,7 @@ a {
   padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
   background: var(--orange);
   color: var(--ink);
-  font-weight: 800;
-  font-stretch: 108%;
+  font-weight: 500;
   font-size: 1.1875rem;
   text-decoration: none;
   border-top: 2px solid var(--ink);
@@ -710,6 +765,71 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .callbar { transition: none; }
+  .job { transition: none; }
+}
+
+
+/* ---------- 17. Stickers ---------- */
+/* Round die-cut stickers: navy with a white edge, marker-pen lettering, slightly tilted */
+.sticker {
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  aspect-ratio: 1;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  border: 4px solid var(--white);
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--ink) 55%, transparent);
+  font-family: var(--font-marker);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.05;
+  text-align: center;
+}
+
+/* Stuck over the top-right corner of the call box */
+.sticker--callbox {
+  position: absolute;
+  top: -3.25rem;
+  right: -1.25rem;
+  rotate: 9deg;
+  outline: 2px solid var(--orange);
+  outline-offset: -10px;
+}
+
+.sticker--areas {
+  rotate: -7deg;
+  flex: none;
+}
+
+
+/* ---------- 18. Scroll reveal ---------- */
+/* Only applied when the script adds .reveal (so without JavaScript, nothing is hidden) */
+.reveal {
+  opacity: 0;
+  translate: 0 1.25rem;
+  transition:
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms),
+    translate 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+/* When printing, show everything (the reveal only happens on screen) */
+@media print {
+  .reveal { opacity: 1; translate: none; }
+}
+
+/* Job prints keep their own hover transition once they've arrived */
+.job.reveal {
+  transition:
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms),
+    translate 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms),
+    rotate 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
@@ -720,6 +840,7 @@ a {
 /* Tablets and up (768px+) */
 @media (min-width: 48rem) {
   .container { width: min(100% - 4rem, var(--max-width)); }
+  .wordmark__name { font-size: 1.375rem; }
 
   /* No fixed call bar: the phone number is in the header and hero */
   .site-footer { padding-bottom: var(--space-4); }

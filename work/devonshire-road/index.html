@@ -9,11 +9,13 @@
   <!-- This is a made-up business, so ask search engines not to list it -->
   <meta name="robots" content="noindex">
 
-  <!-- One font: Archivo, loaded from Google Fonts (nothing to install).
-       The "wdth" part lets headlines be set slightly wider for a sturdier look. -->
+  <!-- Three fonts from Google Fonts (nothing to install):
+       Alfa Slab One for headings (like signwriting on a van door),
+       Work Sans (400 and 500) for everything you read, including buttons and phone numbers,
+       Permanent Marker for the two stickers only. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Permanent+Marker&family=Work+Sans:wght@400;500&display=swap">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -55,11 +57,15 @@
 
         <!-- Orange call box: laptops and up only (phones get the call bar) -->
         <div class="hero__side">
+          <!-- The darker orange block behind is decoration only -->
+          <span class="callbox__shape" aria-hidden="true"></span>
           <a class="callbox" href="tel:+442079460123">
             <span class="callbox__label">Call Johnny direct</span>
             <span class="callbox__number">020 7946 0123</span>
             <span class="callbox__note">Same-day call-outs across E10, E17, E15</span>
           </a>
+          <!-- Sticker stuck on the corner of the call box -->
+          <p class="sticker sticker--callbox">No call&#8209;out fee</p>
         </div>
       </div>
     </section>
@@ -178,7 +184,10 @@
     <!-- ============ AREAS ============ -->
     <section class="section" id="areas" aria-labelledby="areas-title">
       <div class="container areas">
-        <h2 id="areas-title">Areas covered</h2>
+        <div class="areas__head">
+          <h2 id="areas-title">Areas covered</h2>
+          <p class="sticker sticker--areas">Local to E10&nbsp;/&nbsp;E17</p>
+        </div>
         <ul class="areas__list">
           <li><strong>Leyton</strong> E10</li>
           <li><strong>Walthamstow</strong> E17</li>
@@ -263,6 +272,34 @@
         bar.setAttribute('aria-hidden', heroVisible ? 'true' : 'false');
         bar.tabIndex = heroVisible ? -1 : 0;
       }).observe(heroCall);
+    })();
+
+    // Scroll reveal: headings and cards ease up into place the first time they appear.
+    // Only runs when the browser supports it and the visitor hasn't asked for reduced motion;
+    // otherwise everything is simply visible from the start.
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var items = document.querySelectorAll('.section h2, .service, .job, .review');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach(function (el) {
+        el.classList.add('reveal');
+        // Cards side by side in one row arrive 70ms apart; a card alone in its row (phones) has no wait
+        var delay = 0;
+        if (!el.matches('h2')) {
+          var cols = getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length;
+          var index = Array.prototype.indexOf.call(el.parentElement.children, el);
+          delay = (index % cols) * 70;
+        }
+        el.style.setProperty('--delay', delay + 'ms');
+        io.observe(el);
+      });
     })();
 
     // Demo form: stop it sending, and explain that it's a concept.
