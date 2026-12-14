@@ -101,6 +101,10 @@ a:hover { text-decoration-thickness: 2px; }
   margin-inline: auto;
 }
 
+/* Anything marked "hidden" in the HTML stays hidden,
+   even if another rule gives it a display value */
+[hidden] { display: none !important; }
+
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -405,10 +409,11 @@ a:hover { text-decoration-thickness: 2px; }
 
 .contact__direct > p {
   color: var(--navy-soft);
-  max-width: 40ch;
+  max-width: 52ch;
 }
 
 .contact__ways {
+  max-width: 36rem;
   list-style: none;
   margin: var(--space-4) 0 0;
   padding: 0;
@@ -567,7 +572,8 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 64rem) {
   .hero { padding-block: var(--space-5) var(--space-6); }
 
-  .hero__inner {
+  /* Two columns only once a real photo is in the hero */
+  .hero__inner:has(> .photo) {
     grid-template-columns: 7fr 4fr;
     align-items: end;
     gap: var(--space-5);
@@ -579,19 +585,21 @@ a:hover { text-decoration-thickness: 2px; }
   .why .photo-slot,
   .why .photo { order: -1; }
 
-  .why {
+  /* Photo beside the reasons only once a real photo is added */
+  .why:has(> .photo) {
     grid-template-columns: 5fr 6fr;
     gap: var(--space-5);
     align-items: start;
   }
 
   /* Inside the narrower "why" column, keep each point stacked */
-  .ruled-list--stacked .ruled-list__row {
+  .why:has(> .photo) .ruled-list--stacked .ruled-list__row {
     grid-template-columns: 1fr;
     gap: var(--space-1);
   }
 
-  .contact {
+  /* Two columns only if a form is added back */
+  .contact:has(> .form) {
     grid-template-columns: 5fr 6fr;
     gap: var(--space-6);
   }

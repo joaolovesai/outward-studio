@@ -7,6 +7,18 @@
   <meta name="description" content="Websites and Google Business Profiles for East London trades. Local, no contracts, and you see a free mockup before you pay a penny.">
 
   <!-- The one font: Montserrat, loaded from Google Fonts (nothing to install) -->
+  <!-- How the link looks when shared on WhatsApp, Facebook, etc. -->
+  <link rel="canonical" href="https://joaolovesai.github.io/outward-studio/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Outward Studio">
+  <meta property="og:title" content="Outward Studio: websites and Google profiles for East London trades">
+  <meta property="og:description" content="Local, no contracts, and you see a free mockup before you pay a penny.">
+  <meta property="og:url" content="https://joaolovesai.github.io/outward-studio/">
+  <!-- LOGO / PREVIEW IMAGE: once you add images/og-image.png (1200 x 630), add:
+       <meta property="og:image" content="https://joaolovesai.github.io/outward-studio/images/og-image.png"> -->
+  <meta name="twitter:card" content="summary">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
@@ -42,10 +54,11 @@
           </div>
         </div>
 
-        <!-- PHOTO SLOT 1: replace this whole <figure> with:
+        <!-- PHOTO SLOT 1 (hidden for now: the "hidden" word keeps it off the page).
+             When you have the photo, replace this whole <figure> with:
              <figure class="photo"><img src="images/you.jpg" alt="Describe the photo here" width="800" height="1000"></figure>
              Suggested shot: you, on a real East London street or with a client. -->
-        <figure class="photo-slot photo-slot--portrait">
+        <figure class="photo-slot photo-slot--portrait" hidden>
           <figcaption>
             <strong>Photo goes here</strong>
             You, out and about in East London. Portrait, roughly 4:5.
@@ -125,9 +138,9 @@
           </dl>
         </div>
 
-        <!-- PHOTO SLOT 2: replace with a real <img> the same way as photo slot 1.
+        <!-- PHOTO SLOT 2 (hidden for now): replace with a real <img> the same way as photo slot 1.
              Suggested shot: you meeting a client, or a local site you've worked on. -->
-        <figure class="photo-slot photo-slot--landscape">
+        <figure class="photo-slot photo-slot--landscape" hidden>
           <figcaption>
             <strong>Photo goes here</strong>
             You meeting a client, or a local job. Landscape, roughly 3:2.
@@ -166,7 +179,7 @@
       <div class="container contact">
         <div class="contact__direct">
           <h2 id="contact-title">Get a free mockup</h2>
-          <p>Tell me a bit about your business. I'll get back to you to talk it through, then make your mockup.</p>
+          <p>Send me your business name, your trade and where you work. I'll get back to you to talk it through, then make your mockup.</p>
           <ul class="contact__ways">
             <li>
               <span class="contact__label">WhatsApp</span>
@@ -178,29 +191,6 @@
             </li>
           </ul>
         </div>
-
-        <!-- FORM: sign up free at formspree.io, create a form, and replace
-             YOUR_FORM_ID below with the ID it gives you (looks like "xyzabcde"). -->
-        <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <div class="field">
-            <label for="name">Your name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="business">Business and trade</label>
-            <input id="business" name="business" type="text" placeholder="e.g. Smith Plumbing, Leyton" required>
-          </div>
-          <div class="field">
-            <label for="reply">Phone or email</label>
-            <input id="reply" name="reply_to" type="text" required>
-          </div>
-          <div class="field">
-            <label for="message">Anything I should know? <span class="field__optional">(optional)</span></label>
-            <textarea id="message" name="message" rows="4"></textarea>
-          </div>
-          <button class="button" type="submit">Request my free mockup</button>
-          <p class="form__privacy">I'll only use these details to reply to you. I never share or sell them.</p>
-        </form>
       </div>
     </section>
 
