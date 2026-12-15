@@ -4,7 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Devonshire Road Plumbing &amp; Heating (concept website)</title>
-  <meta name="description" content="Concept website by Outward Studio for a fictional East London plumber. Not a real business.">
+  <meta name="description" content="Concept website by Outward Studio for a fictional plumber and heating engineer covering Leyton, Walthamstow, Stratford and Leytonstone. Not a real business.">
+
+  <!-- Link previews (WhatsApp, iMessage, social): says plainly that it's a concept -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Outward Studio">
+  <meta property="og:title" content="Devonshire Road Plumbing &amp; Heating (concept website)">
+  <meta property="og:description" content="A concept website by Outward Studio for a fictional East London plumber. Not a real business.">
+  <meta property="og:url" content="https://joaolovesai.github.io/outward-studio/work/devonshire-road/">
+  <meta property="og:image" content="https://joaolovesai.github.io/outward-studio/work/devonshire-road/images/hero-plumber.jpg">
+  <meta property="og:image:width" content="1800">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="Plumber in overalls working on the pipes behind a bathroom wall panel">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Structured data (Schema.org). SAMPLE DATA: this is a concept site for a made-up business.
+       The phone number is an Ofcom drama number, there is deliberately no street address,
+       and the page is noindex, so search engines won't show it. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Plumber",
+    "name": "Devonshire Road Plumbing & Heating",
+    "description": "Sample data for a concept website by Outward Studio. Not a real business.",
+    "url": "https://joaolovesai.github.io/outward-studio/work/devonshire-road/",
+    "image": "https://joaolovesai.github.io/outward-studio/work/devonshire-road/images/hero-plumber.jpg",
+    "telephone": "+44 20 7946 0123",
+    "priceRange": "££",
+    "areaServed": [
+      { "@type": "Place", "name": "Leyton E10" },
+      { "@type": "Place", "name": "Leytonstone E11" },
+      { "@type": "Place", "name": "Stratford E15" },
+      { "@type": "Place", "name": "Walthamstow E17" }
+    ],
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "07:00",
+      "closes": "19:00"
+    }]
+  }
+  </script>
 
   <!-- This is a made-up business, so ask search engines not to list it -->
   <meta name="robots" content="noindex">
@@ -49,10 +90,13 @@
 
   <main id="main">
 
-    <!-- ============ HERO (photo with charcoal overlay) ============ -->
+    <!-- ============ HERO (charcoal panel + bright photo) ============ -->
     <section class="hero" id="top">
-      <!-- Background photo: decorative, so alt is empty. The charcoal overlay is in styles.css -->
-      <img class="hero__bg" src="images/hero.jpg" alt="" width="2000" height="1500" fetchpriority="high">
+      <!-- Stock photo (Unsplash, bhagya laxmi). Phones: a strip under the text.
+           Laptops: fills the right-hand side, uncovered, with the call box over it. -->
+      <img class="hero__bg" src="images/hero-plumber.jpg"
+           srcset="images/hero-plumber-800.jpg 800w, images/hero-plumber-1200.jpg 1200w, images/hero-plumber.jpg 1800w"
+           sizes="(min-width: 64rem) 41vw, 100vw" alt="Plumber in overalls working on the pipes behind a bathroom wall panel" width="1800" height="1200" fetchpriority="high">
       <div class="container hero__inner">
         <div class="hero__text">
           <h1>
@@ -93,36 +137,51 @@
       </ul>
     </section>
 
-    <!-- ============ SERVICES ============ -->
+    <!-- ============ SERVICES (editorial list + photo) ============ -->
     <section class="section" id="services" aria-labelledby="services-title">
-      <div class="container">
+      <div class="container services-wrap">
         <h2 id="services-title">What Johnny does</h2>
-        <ol class="services">
-          <li class="service">
-            <span class="service__num">01</span>
-            <h3>Boiler repair &amp; servicing</h3>
-            <p>No hot water, pressure dropping, error codes. Repairs and yearly services for most makes, with a written report.</p>
-            <p class="service__price">Boiler service from £85 <span>(sample price)</span></p>
-          </li>
-          <li class="service">
-            <span class="service__num">02</span>
-            <h3>Leaks &amp; emergencies</h3>
-            <p>Burst pipes, dripping ceilings and toilets that won't stop running. Same-day call-outs when it can't wait.</p>
-            <p class="service__price">Leak repairs from £95 <span>(sample price)</span></p>
-          </li>
-          <li class="service">
-            <span class="service__num">03</span>
-            <h3>Bathroom fitting</h3>
-            <p>A new suite or a full refit, tiled and finished, with one person responsible from the first visit to the last.</p>
-            <p class="service__price">Bathroom refits from £4,500 <span>(sample price)</span></p>
-          </li>
-          <li class="service">
-            <span class="service__num">04</span>
-            <h3>Radiators &amp; heating</h3>
-            <p>Cold radiators, power flushes, new valves and thermostats, and moving or adding radiators.</p>
-            <p class="service__price">New radiator fitted from £220 <span>(sample price)</span></p>
-          </li>
-        </ol>
+        <div class="services__main">
+          <ol class="services" role="list">
+            <li class="service">
+              <span class="service__num" aria-hidden="true">01</span>
+              <div class="service__body">
+                <h3>Boiler repair &amp; servicing</h3>
+                <p>No hot water, pressure dropping, error codes. Repairs and yearly services for most makes, with a written report.</p>
+              </div>
+              <p class="service__price"><span class="service__price-label">Boiler service from</span> <strong>£85</strong> <span class="service__price-note">(sample price)</span></p>
+            </li>
+            <li class="service">
+              <span class="service__num" aria-hidden="true">02</span>
+              <div class="service__body">
+                <h3>Leaks &amp; emergencies</h3>
+                <p>Burst pipes, dripping ceilings and toilets that won't stop running. Same-day call-outs when it can't wait.</p>
+              </div>
+              <p class="service__price"><span class="service__price-label">Leak repairs from</span> <strong>£95</strong> <span class="service__price-note">(sample price)</span></p>
+            </li>
+            <li class="service">
+              <span class="service__num" aria-hidden="true">03</span>
+              <div class="service__body">
+                <h3>Bathroom fitting</h3>
+                <p>A new suite or a full refit, tiled and finished, with one person responsible from the first visit to the last.</p>
+              </div>
+              <p class="service__price"><span class="service__price-label">Bathroom refits from</span> <strong>£4,500</strong> <span class="service__price-note">(sample price)</span></p>
+            </li>
+            <li class="service">
+              <span class="service__num" aria-hidden="true">04</span>
+              <div class="service__body">
+                <h3>Radiators &amp; heating</h3>
+                <p>Cold radiators, power flushes, new valves and thermostats, and moving or adding radiators.</p>
+              </div>
+              <p class="service__price"><span class="service__price-label">New radiator fitted from</span> <strong>£220</strong> <span class="service__price-note">(sample price)</span></p>
+            </li>
+          </ol>
+        </div>
+        <!-- Stock photo (Unsplash, Marian Florinel Condruz). Sits beside the list on laptops -->
+        <figure class="services__photo">
+          <img src="images/services.jpg" alt="Hand tightening a pipe fitting on a hot water cylinder with grips" width="1000" height="900" loading="lazy">
+          <figcaption>Stock photo</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -131,23 +190,33 @@
       <div class="container">
         <h2 id="jobs-title">Recent jobs</h2>
         <p class="sample-note">Sample jobs, stock photos</p>
-        <!-- Photos are cropped to the same shape in styles.css (.job__img) -->
+        <!-- One large print (the finished bathroom) with three smaller ones beside it.
+             Each list item is moved by the drop-in animation; the .job__print inside it carries
+             the paper, the tilt and the hover, so the two never fight over the same element. -->
         <ul class="jobs">
-          <li class="job">
-            <img class="job__img" src="images/job-1.jpg" alt="Gloved hands working on the inside of a combi boiler" width="1200" height="800" loading="lazy">
-            <p>Combi boiler swap, Leyton</p>
+          <li class="job job--feature">
+            <div class="job__print">
+              <img class="job__img" src="images/job-2.jpg" alt="Finished shower room with glass screen and wall-hung basin" width="1200" height="801" loading="lazy">
+              <p>Bathroom refit, Walthamstow</p>
+            </div>
           </li>
-          <li class="job">
-            <img class="job__img" src="images/job-2.jpg" alt="Finished shower room with glass screen and wall-hung basin" width="1200" height="801" loading="lazy">
-            <p>Bathroom refit, Walthamstow</p>
+          <li class="job job--wide">
+            <div class="job__print">
+              <img class="job__img" src="images/job-1.jpg" alt="Gloved hands working on the inside of a combi boiler" width="1200" height="800" loading="lazy">
+              <p>Combi boiler swap, Leyton</p>
+            </div>
           </li>
-          <li class="job">
-            <img class="job__img job__img--pipe" src="images/job-3.jpg" alt="Plumber fixing the waste pipe under a kitchen sink" width="910" height="1200" loading="lazy">
-            <p>Burst pipe under a kitchen sink, Stratford</p>
+          <li class="job job--tall">
+            <div class="job__print">
+              <img class="job__img job__img--pipe" src="images/job-3.jpg" alt="Plumber fixing the waste pipe under a kitchen sink" width="910" height="1200" loading="lazy">
+              <p>Burst pipe under a sink, Stratford</p>
+            </div>
           </li>
-          <li class="job">
-            <img class="job__img job__img--low" src="images/job-4.jpg" alt="White column radiator under a tall window" width="801" height="1200" loading="lazy">
-            <p>New radiators and valves, Leytonstone</p>
+          <li class="job job--tall">
+            <div class="job__print">
+              <img class="job__img job__img--low" src="images/job-4.jpg" alt="White column radiator under a tall window" width="801" height="1200" loading="lazy">
+              <p>New radiators, Leytonstone</p>
+            </div>
           </li>
         </ul>
       </div>
@@ -163,7 +232,7 @@
         <h2 id="reviews-title">What customers say</h2>
         <p class="sample-note">Sample reviews</p>
         <ul class="reviews">
-          <li class="review">
+          <li class="review review--featured">
             <p class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></p>
             <blockquote>"Came out the same afternoon our boiler packed in. Gave us the price first and stuck to it."</blockquote>
             <p class="review__who">Sarah, Leyton</p>
@@ -300,7 +369,7 @@
 
       // 1. Smooth scrolling (Lenis), kept in step with ScrollTrigger
       if (window.Lenis) {
-        var lenis = new Lenis();
+        var lenis = new Lenis({ lerp: 0.16, wheelMultiplier: 1.1, anchors: true });
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
         gsap.ticker.lagSmoothing(0);
@@ -310,7 +379,7 @@
       // jumps straight past (fast scrolling or a link), so nothing is left hidden.
       function onScroll(trigger, play, start) {
         ScrollTrigger.create({
-          trigger: trigger, start: start || 'top 90%', once: true,
+          trigger: trigger, start: start || 'top 95%', once: true,
           onEnter: play
         });
       }
@@ -338,6 +407,7 @@
         copy.textContent = text;
         var letters = document.createElement('span');
         letters.setAttribute('aria-hidden', 'true');
+        letters.className = 'split-letters';
         text.split(' ').forEach(function (word, i) {
           if (i) letters.appendChild(document.createTextNode(' '));
           var w = document.createElement('span');
@@ -354,33 +424,34 @@
         var chars = letters.querySelectorAll('.split-char');
         gsap.set(chars, { opacity: 0, y: '0.45em' });
         onScroll(h2, function () {
-          gsap.to(chars, { opacity: 1, y: 0, duration: 0.65, ease: 'settle', stagger: 0.03 });
+          gsap.to(chars, { opacity: 1, y: 0, duration: 0.45, ease: 'settle',
+            stagger: { amount: Math.min(0.3, chars.length * 0.025) } });
         });
       });
 
-      // 4. Cards and blocks: fade in and lift 20px, side-by-side items one after another
-      ScrollTrigger.batch(
-        '.stats__list li, .sample-note, .service, .review, .areas__list li, .areas__note, ' +
-        '.contact__direct > p, .contact__buttons, .form',
-        {
-          start: 'top 92%', once: true,
-          onEnter: function (batch) {
-            gsap.to(batch, { opacity: 1, y: 0, duration: 0.65, ease: 'settle', stagger: 0.08, overwrite: true });
-          }
-        }
-      );
-      gsap.set('.stats__list li, .sample-note, .service, .review, .areas__list li, .areas__note, ' +
-               '.contact__direct > p, .contact__buttons, .form', { opacity: 0, y: 20 });
-
-      // 5. Recent jobs: each print drops in from above, tilted further, and settles
-      //    at its own angle with a slight overshoot (the resting tilt stays in styles.css)
-      var jobs = gsap.utils.toArray('.job');
-      gsap.set(jobs, { opacity: 0, y: -48, rotation: function (i) { return i % 2 ? 7 : -7; } });
-      ScrollTrigger.batch(jobs, {
-        start: 'top 90%', once: true,
+      // 4. Cards and blocks: fade in and lift 20px, side-by-side items one after another.
+      //    However many arrive at once, each group finishes within about 0.75s.
+      var blocks = '.stats__list li, .sample-note, .service, .services__photo, .review, .areas__list li, ' +
+                   '.areas__note, .contact__direct > p, .contact__buttons, .form';
+      gsap.set(blocks, { opacity: 0, y: 20 });
+      ScrollTrigger.batch(blocks, {
+        start: 'top bottom', once: true, interval: 0.05,
         onEnter: function (batch) {
-          gsap.to(batch, { y: 0, rotation: 0, duration: 0.95, ease: 'back.out(1.8)', stagger: 0.12 });
-          gsap.to(batch, { opacity: 1, duration: 0.35, ease: 'none', stagger: 0.12 });
+          gsap.to(batch, { opacity: 1, y: 0, duration: 0.5, ease: 'settle', overwrite: true,
+            stagger: Math.min(0.07, 0.25 / Math.max(1, batch.length - 1)) });
+        }
+      });
+
+      // 5. Recent jobs: each print drops in from above, turned a little further, and eases
+      //    smoothly onto its resting tilt (no bounce). Only the list item moves; the tilt and
+      //    the hover straightening live on .job__print in styles.css, untouched by GSAP.
+      var jobs = gsap.utils.toArray('.job');
+      gsap.set(jobs, { opacity: 0, y: -40, rotation: function (i) { return i % 2 ? 6 : -6; } });
+      ScrollTrigger.batch(jobs, {
+        start: 'top bottom', once: true, interval: 0.05,
+        onEnter: function (batch) {
+          gsap.to(batch, { y: 0, rotation: 0, duration: 0.6, ease: 'settle', stagger: 0.06 });
+          gsap.to(batch, { opacity: 1, duration: 0.25, ease: 'none', stagger: 0.06 });
         }
       });
 
@@ -388,10 +459,12 @@
       // (e.g. a refresh halfway down) is shown straight away
       window.addEventListener('load', function () {
         ScrollTrigger.refresh();
-        document.querySelectorAll('.split-char, .stats__list li, .sample-note, .service, .review, ' +
+        document.querySelectorAll('.split-char, .stats__list li, .sample-note, .service, .services__photo, .review, ' +
           '.areas__list li, .areas__note, .contact__direct > p, .contact__buttons, .form, .job')
           .forEach(function (el) {
-            if (el.getBoundingClientRect().bottom < 0) gsap.set(el, { opacity: 1, y: 0, rotation: 0 });
+            if (el.getBoundingClientRect().bottom < 0) {
+              gsap.set(el, { opacity: 1, y: 0, rotation: 0 });
+            }
           });
       });
     })();

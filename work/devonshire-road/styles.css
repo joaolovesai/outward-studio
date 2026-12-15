@@ -51,6 +51,10 @@ html {
   html { scroll-behavior: auto; }
 }
 
+/* When Lenis is running it does the smoothing itself. Leaving the browser's own smooth
+   scrolling on as well smooths every step twice, which makes scrolling feel slow and laggy. */
+html.lenis { scroll-behavior: auto; }
+
 body {
   margin: 0;
   font-family: var(--font);
@@ -204,36 +208,27 @@ a {
 
 
 /* ---------- 5. Hero ---------- */
+/* Phones and tablets: charcoal panel with the text, then the photo as a bright strip below it.
+   Laptops: the photo fills the right-hand side, uncovered, and the call box sits over it. */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   background: var(--ink);
   color: var(--white);
-  padding-block: var(--space-4) var(--space-5);
+  padding-top: var(--space-4);
 }
 
-/* Full-width background photo... */
 .hero__bg {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: -2;
-  width: 190%;   /* zoomed in on the pipework at the bottom-left of the photo, */
-  height: 190%;  /* so the waste pipes and trap fill the hero rather than the wristwatch */
-  max-width: none;
+  order: 2;
+  display: block;
+  width: 100%;
+  height: 16rem;
+  margin-top: var(--space-5);
   object-fit: cover;
-  object-position: 0% 100%;
-  scale: -1 1;   /* mirrored so that pipework sits on the open right-hand side, away from the text */
-}
-
-/* ...under a flat charcoal overlay (not a gradient), so text stays readable */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: color-mix(in srgb, var(--ink) 82%, transparent);
+  object-position: 56% 30%;
 }
 
 .hero__inner {
@@ -243,7 +238,7 @@ a {
 
 /* Signwriter slab, sized so each of the three lines stays on one line, phone to laptop */
 .hero h1 {
-  font-size: clamp(1.875rem, 10.4vw, 4.5rem);
+  font-size: clamp(1.875rem, 10vw, 4.5rem);  /* 10vw keeps "Sorted properly." inside the margins down to 320px */
   line-height: 1.02;
 }
 
@@ -304,6 +299,13 @@ a {
   transition: background-color 120ms ease-out;
 }
 .callbox:hover { background: var(--white); }
+
+/* White ring, raised above the sticker, so keyboard focus shows on the burnt-orange sheet and the photo */
+.hero .callbox:focus-visible {
+  z-index: 1;
+  outline-color: var(--white);
+  box-shadow: 0 0 0 6px var(--ink);
+}
 
 .callbox__label {
   font-weight: 500;
@@ -374,75 +376,109 @@ a {
 .section--rule { padding-top: 0; }
 
 
-/* ---------- 10. Services (numbered cards) ---------- */
+/* ---------- 10. Services (editorial list + photo) ---------- */
+.services-wrap {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* The heading spans both columns, so the list and the photo always start level */
+.services-wrap > h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
 .services {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: var(--space-2);
+  border-top: 2px solid var(--ink);
 }
 
+/* One row per service: big number, then name and description, then the sample price */
 .service {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: 1.75rem;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: var(--space-1) var(--space-2);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--line);
 }
 
+/* Big signwriter numbers: orange with an ink outline, like the review stars */
 .service__num {
-  align-self: flex-start;  /* small plate, not a full-width bar */
-  padding: 0.25rem 0.5rem;
-  background: var(--orange);
-  color: var(--ink);
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.125rem;
-  line-height: 1;
+  font-size: 2.75rem;
+  line-height: 0.85;
+  color: var(--orange);
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
   font-variant-numeric: tabular-nums;
 }
 
-.service h3 { font-size: 1.375rem; }
+.service h3 { font-size: 1.5rem; }
 
-.service p {
+.service__body p {
+  margin-top: 0.5rem;
   color: var(--ink-soft);
-  max-width: 40ch;
+  max-width: 46ch;
 }
 
-/* Sample price, pinned to the bottom of the card so all four line up */
 .service__price {
-  margin-top: auto;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--line);
-  color: var(--ink);
+  grid-column: 2;
   font-weight: 500;
 }
 
-.service p.service__price { color: var(--ink); max-width: none; }
+.service__price strong { font-weight: 500; }
 
-.service__price span {
-  display: block;  /* always on its own line, so all four cards match */
+.service__price-note {
+  display: block;
   color: var(--ink-soft);
   font-weight: 400;
   font-size: 0.875rem;
 }
 
+.services__photo { margin: 0; }
+
+.services__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: var(--radius);
+  background: var(--grey);
+}
+
+.services__photo figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
 
 /* ---------- 11. Recent jobs ---------- */
+/* The prints wait off-screen turned a few degrees; clip (not hidden) stops that widening the page */
+#jobs { overflow-x: clip; }
+
+/* Phones and tablets: the big print full width, the boiler print full width, the two tall ones side by side.
+   Laptops: the big print on the left, the three smaller ones beside it (see the bottom of the file). */
 .jobs {
   list-style: none;
   margin: 0;
   padding: 0.5rem 0.25rem;
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-4) var(--space-3);
 }
 
+.job--feature,
+.job--wide { grid-column: 1 / -1; }
+
 /* Each job is a photo "print": paper border, soft shadow, turned slightly.
-   It straightens when you point at it. */
-.job {
+   It straightens when you point at it. (The outer .job is left free for the drop-in animation.) */
+.job__print {
   padding: 0.625rem 0.625rem 0.875rem;
   background: var(--card);
   border-radius: 3px;
@@ -452,19 +488,20 @@ a {
   rotate: -1.6deg;
   transition: rotate 260ms cubic-bezier(0.22, 1, 0.36, 1), scale 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.job:nth-child(2) { rotate: 1.2deg; }
-.job:nth-child(3) { rotate: -0.8deg; }
-.job:nth-child(4) { rotate: 1.8deg; }
+.job:nth-child(1) .job__print { rotate: -1deg; }
+.job:nth-child(2) .job__print { rotate: 1.4deg; }
+.job:nth-child(3) .job__print { rotate: -2deg; }
+.job:nth-child(4) .job__print { rotate: 2.2deg; }
 
 /* Only on devices with a real pointer, so a tap on a phone doesn't leave a print stuck straight */
 @media (hover: hover) {
-  .job:hover {
+  .job:hover .job__print {
     rotate: 0deg;
     scale: 1.02;
   }
 }
 
-/* Every job photo cropped to the same 4:3 shape */
+/* Landscape prints are 4:3 (the feature) or 3:2; the two tall prints keep their portrait shape */
 .job__img {
   display: block;
   width: 100%;
@@ -475,11 +512,16 @@ a {
   background: var(--grey);
 }
 
+.job--wide .job__img { aspect-ratio: 3 / 2; }
+.job--tall .job__img { aspect-ratio: 3 / 4; }
+
+.job--feature .job__print p { font-size: 1.1875rem; }
+
 /* Per-photo crop position so the subject stays in frame */
 .job__img--pipe { object-position: 40% 55%; }
-.job__img--low  { object-position: 50% 88%; }
+.job__img--low  { object-position: 50% 80%; }
 
-.job p {
+.job__print p {
   margin-top: 0.75rem;
   font-weight: 500;
 }
@@ -498,7 +540,7 @@ a {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
 .review {
@@ -542,6 +584,30 @@ a {
 
 .review__who {
   color: var(--ink-soft);
+}
+
+/* The featured review: a charcoal panel with the quote set large in the slab */
+.review--featured {
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.review--featured .stars svg { width: 1.625rem; height: 1.625rem; }
+
+.review--featured blockquote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  line-height: 1.1;
+  max-width: 20ch;
+  text-wrap: pretty;
+}
+
+.review--featured .review__who {
+  color: var(--white);
+  font-weight: 500;
 }
 
 
@@ -727,19 +793,16 @@ a {
   font-size: 1.1875rem;
   text-decoration: none;
   border-top: 2px solid var(--ink);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);  /* slides away while the hero's Call button is on screen */
 }
 
 .callbar__number { font-variant-numeric: tabular-nums; }
 
-/* Slides away while the hero's Call button is on screen (set by the script) */
-.callbar {
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
 .callbar.is-hidden { transform: translateY(100%); }
 
 @media (prefers-reduced-motion: reduce) {
   .callbar { transition: none; }
-  .job { transition: none; }
+  .job__print { transition: none; }
 }
 
 
@@ -783,6 +846,8 @@ a {
 /* Letters of the section headings, split up by the script */
 .split-word { display: inline-block; white-space: nowrap; }
 .split-char { display: inline-block; }
+/* Copying a heading copies the hidden full-text version once, not the letters as well */
+.split-letters { user-select: none; -webkit-user-select: none; }
 
 /* Hero hidden for a moment before its entrance (removed by the script, or after 2.5s) */
 .motion-pending .hero__line,
@@ -794,7 +859,7 @@ a {
 /* Printing always shows everything, wherever the animations had got to */
 @media print {
   .hero__line, .hero__sub, .hero__actions, .hero__urgent, .hero__side,
-  .split-char, .stats__list li, .sample-note, .service, .review, .areas__list li,
+  .split-char, .stats__list li, .sample-note, .service, .services__photo, .review, .areas__list li,
   .areas__note, .contact__direct > p, .contact__buttons, .form, .job {
     opacity: 1 !important;
     transform: none !important;
@@ -817,34 +882,111 @@ a {
   .callbar { display: none; }
 
   .section { padding-block: var(--space-6); }
-  .section--rule { padding-top: 0; }
+  .section--rule { padding-top: 0; }  /* keeps the rule flush: .section above would otherwise add padding */
   .section--rule .container { padding-top: var(--space-6); }
 
   .stats__list { grid-template-columns: repeat(4, 1fr); }
 
-  .services { grid-template-columns: repeat(2, 1fr); }
-  .jobs { grid-template-columns: repeat(2, 1fr); }
+  .service { grid-template-columns: 5rem 1fr; }
+  .service__num { font-size: 3.75rem; }
+  .services__photo img { aspect-ratio: 2 / 1; }
+  .review--featured { padding: var(--space-5) var(--space-4); }
   .areas__list { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* Laptops and up (1024px+) */
 @media (min-width: 64rem) {
-  .hero { padding-block: var(--space-5) var(--space-6); }
-
-  .hero__side { display: grid; }
-
-  .hero__inner {
-    grid-template-columns: 7fr 5fr;
-    gap: var(--space-5);
-    align-items: start;
+  /* Photo fills the right-hand side; the call box sits low over it, clear of the plumber */
+  .hero {
+    display: block;
+    padding-block: var(--space-5) var(--space-6);
+  }
+  .hero__bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -1;
+    width: 41%;
+    height: 100%;
+    margin: 0;
   }
 
-  .services { grid-template-columns: repeat(4, 1fr); }
-  .jobs { grid-template-columns: repeat(4, 1fr); }
-  .reviews { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+  .hero__side {
+    display: grid;
+    align-self: end;
+  }
+
+  /* Heading scales with the screen until 1200px, so it always stops short of the photo */
+  .hero h1 { font-size: min(4.5rem, 6vw); }
+
+  /* minmax(0, …) stops the no-wrap heading from squeezing the call box column */
+  .hero__inner {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-5);
+    align-items: start;
+    min-height: 31rem;
+  }
+
+  /* Services: the list on the left, the photo beside it */
+  .services-wrap {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-4) var(--space-5);
+    align-items: start;
+  }
+  .services__photo img { aspect-ratio: 4 / 5; }
+
+  /* Recent jobs: the big print on the left, three smaller prints beside it */
+  .jobs {
+    grid-template-columns: 7fr 2.5fr 2.5fr;
+    grid-template-areas:
+      "feature wide wide"
+      "feature tallA tallB";
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .job--feature { grid-area: feature; align-self: center; }
+  .job--wide { grid-area: wide; }
+  .job:nth-child(3) { grid-area: tallA; }
+  .job:nth-child(4) { grid-area: tallB; }
+  .job--feature .job__img { aspect-ratio: 1 / 1; object-position: 55% 50%; }
+  .job--feature .job__print { padding: 0.875rem 0.875rem 1.125rem; }
+
+  /* Reviews: the featured one large on the left, the other two stacked beside it */
+  .reviews {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-3);
+  }
+  .review--featured {
+    grid-row: span 2;
+    align-content: space-between;
+    padding: var(--space-5);
+  }
 
   .contact {
     grid-template-columns: 1fr 1fr;
     gap: var(--space-6);
+  }
+}
+
+/* Wide laptops and up (1280px+): room for the services price as its own column */
+@media (min-width: 80rem) {
+  .service {
+    grid-template-columns: 6.5rem 1fr 12.5rem;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+  .service__num { font-size: 4.75rem; }
+  .service h3 { font-size: 1.75rem; }
+  /* Price column: what it's for, the amount in the slab, then the sample label */
+  .service__price { grid-column: 3; padding-top: 0.125rem; }
+  .service__price > span { display: block; }
+  .service__price-label { font-size: 0.9375rem; }
+  .service__price strong {
+    display: block;
+    margin-block: 0.25rem 0.125rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1;
   }
 }
