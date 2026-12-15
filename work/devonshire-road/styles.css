@@ -216,12 +216,15 @@ a {
 /* Full-width background photo... */
 .hero__bg {
   position: absolute;
-  inset: 0;
+  right: 0;
+  bottom: 0;
   z-index: -2;
-  width: 100%;
-  height: 100%;
+  width: 190%;   /* zoomed in on the pipework at the bottom-left of the photo, */
+  height: 190%;  /* so the waste pipes and trap fill the hero rather than the wristwatch */
+  max-width: none;
   object-fit: cover;
-  object-position: 40% 45%;
+  object-position: 0% 100%;
+  scale: -1 1;   /* mirrored so that pipework sits on the open right-hand side, away from the text */
 }
 
 /* ...under a flat charcoal overlay (not a gradient), so text stays readable */
@@ -261,6 +264,13 @@ a {
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-top: var(--space-4);
+}
+
+/* Emergency line under the buttons: the first thing an urgent caller needs to know */
+.hero__urgent {
+  margin-top: var(--space-2);
+  max-width: 40ch;
+  font-weight: 500;
 }
 
 /* Orange call box column: hidden on phones and tablets */
@@ -314,44 +324,10 @@ a {
 }
 
 
-/* ---------- 7. Orange services strip ---------- */
-.strip {
+/* ---------- 7. Facts band (orange) ---------- */
+.stats {
   background: var(--orange);
   color: var(--ink);
-}
-
-.strip__list {
-  list-style: none;
-  margin-block: 0;
-  padding-block: var(--space-2);
-  padding-inline: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem 1.5rem;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.0625rem;
-  line-height: 1.2;
-}
-
-.strip__list li {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-}
-
-/* small square marker before each service */
-.strip__list li::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  background: var(--ink);
-}
-
-
-/* ---------- 8. Stats row ---------- */
-.stats {
-  border-bottom: 1px solid var(--line);
 }
 
 .stats__list {
@@ -361,7 +337,6 @@ a {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-3) var(--space-2);
-  color: var(--ink-soft);
 }
 
 .stats__list strong {
@@ -373,7 +348,6 @@ a {
   line-height: 1.1;
 }
 
-.stats__list li:last-child { grid-column: 1 / -1; }
 
 
 /* ---------- 9. Sections ---------- */
@@ -438,22 +412,22 @@ a {
   max-width: 40ch;
 }
 
-.tags {
-  list-style: none;
-  margin: auto 0 0;  /* pushed to the bottom of the card so all tag rows line up */
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
+/* Sample price, pinned to the bottom of the card so all four line up */
+.service__price {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 500;
 }
 
-.tags li {
-  padding: 0.25rem 0.5rem;
-  background: var(--paper);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+.service p.service__price { color: var(--ink); max-width: none; }
+
+.service__price span {
+  display: block;  /* always on its own line, so all four cards match */
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-size: 0.875rem;
 }
 
 
@@ -805,31 +779,26 @@ a {
 }
 
 
-/* ---------- 18. Scroll reveal ---------- */
-/* Only applied when the script adds .reveal (so without JavaScript, nothing is hidden) */
-.reveal {
-  opacity: 0;
-  translate: 0 1.25rem;
-  transition:
-    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms),
-    translate 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms);
-}
-.reveal.is-in {
-  opacity: 1;
-  translate: 0 0;
-}
-/* When printing, show everything (the reveal only happens on screen) */
-@media print {
-  .reveal { opacity: 1; translate: none; }
-}
+/* ---------- 18. Motion (GSAP, Lenis) ---------- */
+/* Letters of the section headings, split up by the script */
+.split-word { display: inline-block; white-space: nowrap; }
+.split-char { display: inline-block; }
 
-/* Job prints keep their own hover transition once they've arrived */
-.job.reveal {
-  transition:
-    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms),
-    translate 500ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms),
-    rotate 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    scale 260ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Hero hidden for a moment before its entrance (removed by the script, or after 2.5s) */
+.motion-pending .hero__line,
+.motion-pending .hero__sub,
+.motion-pending .hero__actions,
+.motion-pending .hero__urgent,
+.motion-pending .hero__side { opacity: 0; }
+
+/* Printing always shows everything, wherever the animations had got to */
+@media print {
+  .hero__line, .hero__sub, .hero__actions, .hero__urgent, .hero__side,
+  .split-char, .stats__list li, .sample-note, .service, .review, .areas__list li,
+  .areas__note, .contact__direct > p, .contact__buttons, .form, .job {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 
@@ -851,8 +820,7 @@ a {
   .section--rule { padding-top: 0; }
   .section--rule .container { padding-top: var(--space-6); }
 
-  .stats__list { grid-template-columns: repeat(5, 1fr); }
-  .stats__list li:last-child { grid-column: auto; }
+  .stats__list { grid-template-columns: repeat(4, 1fr); }
 
   .services { grid-template-columns: repeat(2, 1fr); }
   .jobs { grid-template-columns: repeat(2, 1fr); }

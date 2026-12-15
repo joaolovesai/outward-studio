@@ -17,14 +17,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Permanent+Marker&family=Work+Sans:wght@400;500&display=swap">
 
+  <!-- Lenis smooth scrolling needs its small stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Hides the hero for a moment so its entrance doesn't flash. Never for "reduce motion",
+       and the class is removed after 2.5 seconds whatever happens, so the page can't stay blank. -->
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion-pending');
+      setTimeout(function () { document.documentElement.classList.remove('motion-pending'); }, 2500);
+    }
+  </script>
 </head>
 <body>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ============ HEADER ============ -->
-  <!-- 020 7946 0123 is an Ofcom number reserved for TV and film, so it never reaches a real person -->
+  <!-- 020 7946 0123 (calls) and 07700 900123 (WhatsApp) are Ofcom numbers reserved for TV and film,
+       so they never reach a real person -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="wordmark" href="#top">
@@ -48,11 +60,12 @@
             <span class="hero__line">Bathrooms.</span>
             <span class="hero__line hero__line--orange">Sorted properly.</span>
           </h1>
-          <p class="hero__sub">Plumbing &amp; heating across Leyton and Walthamstow. Fast, tidy, local work, with upfront prices before anything starts.</p>
+          <p class="hero__sub">Plumbing &amp; heating across Leyton, Walthamstow, Stratford and Leytonstone. Fast, tidy work, with the price agreed before anything starts.</p>
           <div class="hero__actions">
             <a class="button button--orange button--large" id="hero-call" href="tel:+442079460123">Call Johnny</a>
-            <a class="button button--outline button--large" href="https://wa.me/442079460123">WhatsApp</a>
+            <a class="button button--outline button--large" href="https://wa.me/447700900123">WhatsApp</a>
           </div>
+          <p class="hero__urgent">Emergencies any time. Same-day call&#8209;outs across E10, E11, E15 and E17.</p>
         </div>
 
         <!-- Orange call box: laptops and up only (phones get the call bar) -->
@@ -62,7 +75,7 @@
           <a class="callbox" href="tel:+442079460123">
             <span class="callbox__label">Call Johnny direct</span>
             <span class="callbox__number">020 7946 0123</span>
-            <span class="callbox__note">Same-day call-outs across E10, E17, E15</span>
+            <span class="callbox__note">Monday to Saturday, 7am to 7pm</span>
           </a>
           <!-- Sticker stuck on the corner of the call box -->
           <p class="sticker sticker--callbox">No call&#8209;out fee</p>
@@ -70,25 +83,13 @@
       </div>
     </section>
 
-    <!-- ============ SERVICES STRIP (orange) ============ -->
-    <div class="strip" aria-label="Services">
-      <ul class="container strip__list">
-        <li>Boiler repair</li>
-        <li>Servicing</li>
-        <li>Leaks &amp; emergencies</li>
-        <li>Bathroom fitting</li>
-        <li>Radiators</li>
-      </ul>
-    </div>
-
-    <!-- ============ STATS (plain, not animated) ============ -->
+    <!-- ============ FACTS BAND (orange; items lift in with the other cards) ============ -->
     <section class="stats" aria-label="Why call Johnny">
       <ul class="container stats__list">
         <li><strong>15+ years</strong> on the tools</li>
         <li><strong>Gas Safe</strong> registered engineer</li>
         <li><strong>No call-out</strong> fee, ever</li>
         <li><strong>5.0 on Google</strong> (sample)</li>
-        <li><strong>Local</strong> to E10 / E17</li>
       </ul>
     </section>
 
@@ -101,25 +102,25 @@
             <span class="service__num">01</span>
             <h3>Boiler repair &amp; servicing</h3>
             <p>No hot water, pressure dropping, error codes. Repairs and yearly services for most makes, with a written report.</p>
-            <ul class="tags"><li>Leyton</li><li>Walthamstow</li></ul>
+            <p class="service__price">Boiler service from £85 <span>(sample price)</span></p>
           </li>
           <li class="service">
             <span class="service__num">02</span>
             <h3>Leaks &amp; emergencies</h3>
             <p>Burst pipes, dripping ceilings and toilets that won't stop running. Same-day call-outs when it can't wait.</p>
-            <ul class="tags"><li>Stratford</li><li>Leytonstone</li></ul>
+            <p class="service__price">Leak repairs from £95 <span>(sample price)</span></p>
           </li>
           <li class="service">
             <span class="service__num">03</span>
             <h3>Bathroom fitting</h3>
             <p>A new suite or a full refit, tiled and finished, with one person responsible from the first visit to the last.</p>
-            <ul class="tags"><li>Walthamstow</li><li>Leytonstone</li></ul>
+            <p class="service__price">Bathroom refits from £4,500 <span>(sample price)</span></p>
           </li>
           <li class="service">
             <span class="service__num">04</span>
             <h3>Radiators &amp; heating</h3>
             <p>Cold radiators, power flushes, new valves and thermostats, and moving or adding radiators.</p>
-            <ul class="tags"><li>Leyton</li><li>Stratford</li></ul>
+            <p class="service__price">New radiator fitted from £220 <span>(sample price)</span></p>
           </li>
         </ol>
       </div>
@@ -186,7 +187,7 @@
       <div class="container areas">
         <div class="areas__head">
           <h2 id="areas-title">Areas covered</h2>
-          <p class="sticker sticker--areas">Local to E10&nbsp;/&nbsp;E17</p>
+          <p class="sticker sticker--areas">Local to all four</p>
         </div>
         <ul class="areas__list">
           <li><strong>Leyton</strong> E10</li>
@@ -206,7 +207,7 @@
           <p>Calling is quickest. Tell him what's wrong and your postcode, and he'll give you a time and a price.</p>
           <div class="contact__buttons">
             <a class="button button--orange button--large" href="tel:+442079460123">Call 020 7946 0123</a>
-            <a class="button button--outline button--large" href="https://wa.me/442079460123">WhatsApp Johnny</a>
+            <a class="button button--outline button--large" href="https://wa.me/447700900123">WhatsApp Johnny</a>
           </div>
           <p class="contact__hours">Monday to Saturday, 7am to 7pm. Emergencies any time.</p>
         </div>
@@ -255,6 +256,14 @@
     <span class="callbar__number">020 7946 0123</span>
   </a>
 
+  <!-- Motion libraries from jsDelivr (nothing installed): Lenis for smooth scrolling,
+       GSAP + ScrollTrigger for scroll animations, CustomEase for our own easing curve.
+       If any of them fail to load, the page simply shows everything without motion. -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js"></script>
+
   <script>
     // Phone call bar: hidden while the hero's own "Call Johnny" button is on screen,
     // slides up once you scroll past it. Without JavaScript it simply always shows.
@@ -274,31 +283,116 @@
       }).observe(heroCall);
     })();
 
-    // Scroll reveal: headings and cards ease up into place the first time they appear.
-    // Only runs when the browser supports it and the visitor hasn't asked for reduced motion;
-    // otherwise everything is simply visible from the start.
+
+    // ===== Motion =====
+    // Everything is visible by default. Motion only starts if the libraries loaded and the
+    // visitor hasn't turned on "reduce motion"; then GSAP hides each item just before animating it in.
+    // Only opacity and transform are animated.
     (function () {
-      if (!('IntersectionObserver' in window)) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var items = document.querySelectorAll('.section h2, .service, .job, .review');
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
+      var root = document.documentElement;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !window.gsap || !window.ScrollTrigger || !window.CustomEase) {
+        root.classList.remove('motion-pending');
+        return;
+      }
+      gsap.registerPlugin(ScrollTrigger, CustomEase);
+      CustomEase.create('settle', '0.22, 0.7, 0.25, 1');
+
+      // 1. Smooth scrolling (Lenis), kept in step with ScrollTrigger
+      if (window.Lenis) {
+        var lenis = new Lenis();
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      // Reveal helper: plays once on the way in. ScrollTrigger also fires it if the visitor
+      // jumps straight past (fast scrolling or a link), so nothing is left hidden.
+      function onScroll(trigger, play, start) {
+        ScrollTrigger.create({
+          trigger: trigger, start: start || 'top 90%', once: true,
+          onEnter: play
         });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      items.forEach(function (el) {
-        el.classList.add('reveal');
-        // Cards side by side in one row arrive 70ms apart; a card alone in its row (phones) has no wait
-        var delay = 0;
-        if (!el.matches('h2')) {
-          var cols = getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').length;
-          var index = Array.prototype.indexOf.call(el.parentElement.children, el);
-          delay = (index % cols) * 70;
+      }
+
+      // 2. Hero entrance on load: the three headline lines rise one after another,
+      //    then the text, buttons and call box lift into place
+      var heroLines = gsap.utils.toArray('.hero__line');
+      var heroRest = gsap.utils.toArray('.hero__sub, .hero__actions, .hero__urgent, .hero__side');
+      if (root.classList.contains('motion-pending')) {
+        gsap.set(heroLines, { yPercent: 100, opacity: 0 });
+        gsap.set(heroRest, { y: 14, opacity: 0 });
+        root.classList.remove('motion-pending');
+        gsap.timeline({ defaults: { ease: 'settle' } })
+          .to(heroLines, { yPercent: 0, opacity: 1, duration: 0.9, stagger: 0.12 })
+          .to(heroRest, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1 }, 0.45);
+      }
+
+      // 3. Section headings: letter by letter. A hidden copy keeps the heading readable
+      //    to screen readers; words never break in the middle.
+      gsap.utils.toArray('.section h2').forEach(function (h2) {
+        var text = h2.textContent;
+        h2.textContent = '';
+        var copy = document.createElement('span');
+        copy.className = 'sr-only';
+        copy.textContent = text;
+        var letters = document.createElement('span');
+        letters.setAttribute('aria-hidden', 'true');
+        text.split(' ').forEach(function (word, i) {
+          if (i) letters.appendChild(document.createTextNode(' '));
+          var w = document.createElement('span');
+          w.className = 'split-word';
+          word.split('').forEach(function (ch) {
+            var c = document.createElement('span');
+            c.className = 'split-char';
+            c.textContent = ch;
+            w.appendChild(c);
+          });
+          letters.appendChild(w);
+        });
+        h2.append(copy, letters);
+        var chars = letters.querySelectorAll('.split-char');
+        gsap.set(chars, { opacity: 0, y: '0.45em' });
+        onScroll(h2, function () {
+          gsap.to(chars, { opacity: 1, y: 0, duration: 0.65, ease: 'settle', stagger: 0.03 });
+        });
+      });
+
+      // 4. Cards and blocks: fade in and lift 20px, side-by-side items one after another
+      ScrollTrigger.batch(
+        '.stats__list li, .sample-note, .service, .review, .areas__list li, .areas__note, ' +
+        '.contact__direct > p, .contact__buttons, .form',
+        {
+          start: 'top 92%', once: true,
+          onEnter: function (batch) {
+            gsap.to(batch, { opacity: 1, y: 0, duration: 0.65, ease: 'settle', stagger: 0.08, overwrite: true });
+          }
         }
-        el.style.setProperty('--delay', delay + 'ms');
-        io.observe(el);
+      );
+      gsap.set('.stats__list li, .sample-note, .service, .review, .areas__list li, .areas__note, ' +
+               '.contact__direct > p, .contact__buttons, .form', { opacity: 0, y: 20 });
+
+      // 5. Recent jobs: each print drops in from above, tilted further, and settles
+      //    at its own angle with a slight overshoot (the resting tilt stays in styles.css)
+      var jobs = gsap.utils.toArray('.job');
+      gsap.set(jobs, { opacity: 0, y: -48, rotation: function (i) { return i % 2 ? 7 : -7; } });
+      ScrollTrigger.batch(jobs, {
+        start: 'top 90%', once: true,
+        onEnter: function (batch) {
+          gsap.to(batch, { y: 0, rotation: 0, duration: 0.95, ease: 'back.out(1.8)', stagger: 0.12 });
+          gsap.to(batch, { opacity: 1, duration: 0.35, ease: 'none', stagger: 0.12 });
+        }
+      });
+
+      // Safety net: anything already above the screen once the page has loaded
+      // (e.g. a refresh halfway down) is shown straight away
+      window.addEventListener('load', function () {
+        ScrollTrigger.refresh();
+        document.querySelectorAll('.split-char, .stats__list li, .sample-note, .service, .review, ' +
+          '.areas__list li, .areas__note, .contact__direct > p, .contact__buttons, .form, .job')
+          .forEach(function (el) {
+            if (el.getBoundingClientRect().bottom < 0) gsap.set(el, { opacity: 1, y: 0, rotation: 0 });
+          });
       });
     })();
 
