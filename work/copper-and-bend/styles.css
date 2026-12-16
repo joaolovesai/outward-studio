@@ -1,0 +1,1233 @@
+/* =========================================================
+   Copper & Bend Plumbing & Heating — concept site
+   Mobile-first: base rules are for phones, @media blocks
+   at the bottom add changes for tablets and laptops.
+   Redesign in progress: sections 1 to 5 (settings, basics,
+   buttons, header, preloader, hero) follow the new DESIGN.md;
+   later sections still carry the previous build, with the
+   new colours and fonts mapped over them.
+   ========================================================= */
+
+
+/* ---------- 1. Settings ---------- */
+:root {
+  --stone: #F2EDE6;          /* page ground */
+  --stone-light: #F8F5F0;
+  --stone-deep: #E8E1D7;
+  --ink: #1F1B18;            /* text, logo, primary button */
+  --ink-soft: #5E5751;       /* secondary text, 6.1:1 on stone */
+  --terracotta: #B4583A;     /* accent: large text and lines only (4.1:1 on stone) */
+  --terracotta-deep: #9E4A2F;/* small terracotta text and the button hover (5.2:1) */
+  --sage: #7D8B74;           /* tiny details only */
+  --rule: #D9D1C6;           /* hairlines on stone */
+
+  --line-dark: color-mix(in srgb, var(--stone) 22%, var(--ink));  /* hairlines on ink */
+
+  --font: "Inter", system-ui, sans-serif;            /* 400 and 500 only */
+  --font-display: "Fraunces", Georgia, serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+  --space-7: 9rem;
+
+  --radius: 2px;
+  --max-width: 80rem;
+  --gutter: 1.25rem;  /* half the space either side of the container */
+  --ease-out: cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+
+/* ---------- 2. Basics ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* When Lenis is running it does the smoothing itself */
+html.lenis { scroll-behavior: auto; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--stone);
+  caret-color: var(--ink);
+  accent-color: var(--terracotta);
+  -webkit-font-smoothing: antialiased;
+}
+
+html { scrollbar-color: var(--ink) var(--stone-deep); }
+
+::selection {
+  background: var(--terracotta);
+  color: var(--stone);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-optical-sizing: auto;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* The One Italic Rule: one phrase per heading, in terracotta */
+h1 em, h2 em {
+  font-style: italic;
+  color: var(--terracotta);
+}
+
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - var(--gutter) * 2, var(--max-width));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--stone);
+  font-weight: 500;
+  padding: var(--space-1) var(--space-2);
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- 3. Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 1rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+}
+
+.button--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--stone);
+}
+.button--primary:hover {
+  background: var(--terracotta-deep);
+  border-color: var(--terracotta-deep);
+}
+
+.button--quiet {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.button--quiet:hover {
+  background: var(--ink);
+  color: var(--stone);
+}
+
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Buttons on the dark contact block */
+.button--light { background: var(--stone); border-color: var(--stone); color: var(--ink); }
+.button--light:hover { background: var(--terracotta-deep); border-color: var(--terracotta-deep); color: var(--stone); }
+.button--outline-light { background: transparent; border-color: var(--stone); color: var(--stone); }
+.button--outline-light:hover { background: var(--stone); color: var(--ink); }
+
+
+/* ---------- 4. Header and logo ---------- */
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 5rem;
+}
+
+/* Lockup: the pipe elbow to the left of the wordmark */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.mark {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;           /* thicker than the standard 4 so it stays crisp this small */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand__text {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand__trade {
+  font-size: 0.6875rem;  /* 11px: the legibility floor */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The narrowest phones (under 360px): tighter tracking so the trade line leaves room for "Call" */
+@media (max-width: 22.5rem) {
+  .brand__trade { letter-spacing: 0.1em; }
+}
+
+/* Phone link: just the number on phones, label + number from tablets */
+.nav-call {
+  display: grid;
+  justify-items: end;
+  gap: 0.15rem;
+  text-decoration: none;
+  line-height: 1.1;
+}
+.nav-call__label {
+  display: none;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.nav-call__number {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--terracotta);
+  padding-bottom: 0.15rem;
+}
+.nav-call:hover .nav-call__number,
+.nav-call:hover .nav-call__short { color: var(--terracotta-deep); }
+
+/* Phones: no room for the number beside the logo, so just "Call" (the call bar shows the number) */
+.nav-call__number { display: none; }
+.nav-call__short {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--terracotta);
+  padding: 0.5rem 0 0.15rem;
+}
+
+
+/* ---------- 5. Preloader ---------- */
+/* Off unless the head script turned it on (first visit this session, motion allowed) */
+.preloader { display: none; }
+
+.is-preloading .preloader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: var(--stone);
+  pointer-events: none;   /* never blocks the page underneath */
+}
+
+/* The faint elbow drifting behind the lockup: kept small so it frames the name, not the screen */
+.preloader__ghost {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(62vmin, 30rem);
+  translate: -50% -50%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.06;
+}
+
+/* The lockup copy: the script places it over the nav logo, then moves it to the middle */
+.preloader__brand {
+  position: fixed;
+  margin: 0;
+  opacity: 0;            /* shown by the script once it's in place */
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.preloader__brand .mark path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+.preloader__count {
+  position: absolute;
+  left: 50%;
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+.preloader__num {
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+.preloader__tag {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* While it plays: the real nav logo waits for the copy to land on it,
+   and the hero waits for its entrance (the script takes over these straight away) */
+.is-preloading .site-header .brand { opacity: 0; }
+.is-preloading .hero__media { clip-path: inset(100% 0 0 0); }
+.is-preloading .hero__line > span { transform: translateY(110%); }
+.is-preloading .hero__lead,
+.is-preloading .hero__actions,
+.is-preloading .hero__facts > div { opacity: 0; }
+
+
+/* ---------- 6. Hero ---------- */
+/* Phones: text, then the photo full-bleed below. Laptops: text left, photo right to the edge. */
+.hero {
+  display: grid;
+  padding-top: var(--space-5);
+}
+
+.hero__text {
+  width: min(100% - var(--gutter) * 2, var(--max-width));
+  margin-inline: auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 10.5vw, 5rem);
+  font-weight: 330;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+/* Each line is a mask; the inner span rises into it */
+.hero__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;   /* room for descenders inside the mask */
+  margin-bottom: -0.08em;
+}
+.hero__line > span { display: block; }
+
+.hero__lead {
+  margin-top: var(--space-3);
+  max-width: 44ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--space-4);
+}
+
+/* Price and hours: two short ruled notes, like a spec sheet */
+.hero__facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  max-width: 44ch;
+}
+.hero__facts > div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.hero__facts dt {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding-top: 0.15rem;
+}
+.hero__facts dd { margin: 0; }
+
+.hero__media {
+  position: relative;
+  margin: var(--space-5) 0 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--stone-deep);
+}
+.hero__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 50%;  /* keeps the copper taps and the bath edge in frame */
+}
+.hero__media figcaption {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  background: var(--stone);
+  color: var(--ink-soft);
+}
+
+
+/* ---------- 7. Trust strip ----------
+   Four facts between two ink lines that run the width of the container.
+   Each line starts with a short terracotta length, like a fitting on a pipe run. */
+.trust__rule {
+  display: block;
+  height: 3px;
+  background:
+    linear-gradient(var(--terracotta), var(--terracotta)) 0 0 / 2.5rem 3px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 1px / 100% 1px no-repeat;
+  transform-origin: left center;
+}
+
+.trust__inner {
+  padding-block: var(--space-4);
+}
+
+.trust__list {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4) 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3) var(--space-2);
+}
+
+.trust__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.trust__list strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.trust__list li > span {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.trust__star,
+.reviews__star {
+  width: 0.6em;
+  height: 0.6em;
+  fill: var(--terracotta);
+  vertical-align: 0.1em;
+}
+
+.trust__note {
+  margin: var(--space-2) 0 0;
+  text-align: right;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+
+/* ---------- 9. Sections ---------- */
+.section {
+  padding-block: var(--space-5);
+}
+
+.section h2 {
+  font-size: clamp(2rem, 8vw, 3.25rem);
+  margin-bottom: var(--space-4);
+}
+
+
+.section--rule .container {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-5);
+}
+.section--rule { padding-top: 0; }
+
+
+/* ---------- 10. Services ----------
+   Heading and a one-line intro, then four services in a grid ruled by hairlines.
+   Each opens with a monoline icon drawn in the logo's style (round caps, one
+   terracotta detail), then the name in Fraunces, a short description and the sample price. */
+.services__head h2 { margin-bottom: var(--space-2); }
+
+.services__intro {
+  color: var(--ink-soft);
+  max-width: 34ch;
+  margin: 0 0 var(--space-4);
+}
+
+.services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The last row has no rule under it: the jobs section opens with its own */
+.service:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.service__icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--space-2);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.service__icon .is-accent { stroke: var(--terracotta); }
+
+.service h3 {
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  font-weight: 400;
+}
+
+.service > p {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+.service > .service__price {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  color: var(--ink);
+}
+
+.service__price strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.375rem;
+  margin-left: 0.25rem;
+}
+
+.service__price-note {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+
+/* ---------- 11. Recent jobs ----------
+   Square-cut photos straight on the stone: no frames, no shadows, no tilt.
+   Under each, a hairline, the area in small caps, then the job in Fraunces.
+   Phones and tablets: the big photo full width, the boiler full width, the two tall ones side by side.
+   Laptops: the big photo on the left, the three smaller ones beside it (see the bottom of the file). */
+.jobs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) var(--space-2);
+}
+
+.job--feature,
+.job--wide { grid-column: 1 / -1; }
+
+.job figure { margin: 0; }
+
+.job__media {
+  overflow: hidden;
+  background: var(--stone-deep);
+}
+
+/* Landscape photos are 4:3 (the feature) or 3:2; the two tall ones keep their portrait shape */
+.job__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: scale 600ms var(--ease-out);
+}
+
+.job--wide .job__img { aspect-ratio: 3 / 2; }
+.job--tall .job__img { aspect-ratio: 3 / 4; }
+
+/* Per-photo crop position so the subject stays in frame */
+.job__img--low  { object-position: 50% 80%; }
+
+.job figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: var(--space-2);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ink);
+}
+
+.job__place {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-deep);
+}
+
+.job__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.job--feature .job__title { font-size: clamp(1.5rem, 3vw, 2rem); }
+
+/* A slow push-in on the photo when you point at it (real pointers only) */
+@media (hover: hover) {
+  .job:hover .job__img { scale: 1.04; }
+}
+
+
+/* ---------- 11b. About Ollie ----------
+   Portrait on the left, a short story on the right; three small facts under a hairline. */
+.about__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.about__media { margin: 0; overflow: hidden; }
+
+.about__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--stone-deep);
+}
+
+.about__media figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+
+.about__text h2 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  margin-bottom: var(--space-3);
+  max-width: 14ch;
+}
+
+.about__text > p {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.about__text > .about__lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.about__facts {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--ink);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.about__facts li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
+
+.about__facts span {
+  font-family: var(--font);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-deep);
+}
+
+.about__text > .about__note {
+  margin-top: var(--space-3);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+/* ---------- 12. Reviews ---------- */
+.sample-note {
+  margin-top: calc(var(--space-3) * -1);
+  margin-bottom: var(--space-3);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* Reviews: a summary line by the heading, one large quote, then three
+   smaller quotes in a row under a hairline. No cards, no fills. */
+.reviews__head { margin-bottom: var(--space-4); }
+.reviews__head h2 { margin-bottom: var(--space-2); }
+
+.reviews__summary {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.reviews__summary strong {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+
+.reviews__sample {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.review { margin: 0; }
+
+.review blockquote { margin: 0; }
+.review blockquote p { margin: 0; }
+
+.stars {
+  display: flex;
+  gap: 3px;
+  margin: 0 0 var(--space-2);
+}
+
+.stars svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  fill: var(--terracotta);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The featured quote: large Fraunces with a hanging terracotta quote mark */
+.review--featured {
+  padding-block: var(--space-3) var(--space-5);
+}
+
+.review--featured blockquote {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 330;
+  font-size: clamp(1.75rem, 5.2vw, 3.25rem);
+  line-height: 1.2;
+  max-width: 24ch;
+  text-wrap: pretty;
+}
+
+.review--featured blockquote::before {
+  content: "\201C";
+  display: block;
+  font-size: 2.2em;
+  line-height: 0.6;
+  height: 0.45em;
+  color: var(--terracotta);
+}
+
+.review__who {
+  margin: var(--space-2) 0 0;
+  font-weight: 500;
+}
+
+.review__who span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-deep);
+  margin-top: 0.125rem;
+}
+
+.reviews {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  border-top: 1px solid var(--ink);
+}
+
+.reviews .review {
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+.reviews .review:last-child { border-bottom: 0; }
+
+.reviews blockquote {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  max-width: 36ch;
+}
+
+
+/* ---------- 13. Areas ----------
+   Heading and note, then the four areas as a timetable: name in Fraunces,
+   postcode in small caps at the far right, hairlines between. */
+.areas { display: grid; gap: var(--space-4); }
+.areas__head h2 { margin-bottom: var(--space-2); }
+
+.areas__note {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+.areas__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.areas__list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.areas__list strong {
+  font-family: var(--font-display);
+  font-weight: 330;
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  line-height: 1.1;
+}
+
+.areas__list span {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--terracotta-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------- 14. Contact ----------
+   The page's one dark block: ink ground, stone text, running on into the footer. */
+.contact-section {
+  background: var(--ink);
+  color: var(--stone);
+}
+
+.contact {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.contact__direct h2 { margin-bottom: var(--space-3); }
+
+.contact__lead {
+  margin: 0;
+  max-width: 40ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.contact__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.contact__hours {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-dark);
+}
+
+.contact__hours dt {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--stone) 72%, var(--ink));
+}
+
+.contact__hours dd { margin: 0.125rem 0 0; max-width: 40ch; }
+
+/* The demo form: underlined fields straight on the ink, no panel */
+.form {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.form h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.form__demo {
+  margin: -0.75rem 0 0;
+  font-size: 0.875rem;
+  color: color-mix(in srgb, var(--stone) 72%, var(--ink));
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--stone) 72%, var(--ink));
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  font: inherit;
+  font-size: 1.0625rem;
+  color: var(--stone);
+  caret-color: var(--stone);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--stone) 45%, var(--ink));
+  border-radius: 0;
+}
+
+.field textarea { resize: vertical; }
+.field input::placeholder { color: color-mix(in srgb, var(--stone) 55%, var(--ink)); }
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-bottom: 2px solid var(--stone);
+}
+
+.form .button { justify-self: start; margin-top: var(--space-1); }
+.contact-section :focus-visible { outline-color: var(--stone); }
+
+.form__status { margin: 0; font-weight: 500; }
+.form__status:empty { display: none; }
+
+
+/* ---------- 15. Footer ---------- */
+.site-footer {
+  background: var(--ink);
+  color: color-mix(in srgb, var(--stone) 72%, var(--ink));
+  padding-block: 0 var(--space-4);
+  /* extra space so the fixed call bar never covers the footer on phones */
+  padding-bottom: calc(var(--space-4) + 4rem + env(safe-area-inset-bottom));
+  font-size: 0.9375rem;
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-dark);
+}
+
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--stone); }
+
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--stone);
+}
+
+.site-footer__name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.site-footer__name span {
+  display: block;
+  font-family: var(--font);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--stone) 72%, var(--ink));
+}
+
+.site-footer__concept { font-size: 0.8125rem; max-width: 60ch; }
+
+
+/* ---------- 16. Phone call bar (phones only) ---------- */
+.callbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 4rem;
+  padding: 0.75rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: var(--ink);
+  color: var(--stone);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  border-top: 1px solid var(--terracotta);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);  /* slides away while the hero's Call button is on screen */
+}
+
+.callbar__number { font-variant-numeric: tabular-nums; }
+
+.callbar.is-hidden { transform: translateY(100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .callbar { transition: none; }
+  .job__img { transition: none; }
+}
+
+
+
+
+/* ---------- 18. Motion (GSAP, Lenis) ---------- */
+/* Later visits: hero hidden for a moment before its entrance (removed by the script, or after 2s) */
+.motion-pending .hero__media { clip-path: inset(100% 0 0 0); }
+.motion-pending .hero__line > span { transform: translateY(110%); }
+.motion-pending .hero__lead,
+.motion-pending .hero__actions,
+.motion-pending .hero__facts > div { opacity: 0; }
+
+/* Printing always shows everything, wherever the animations had got to */
+@media print {
+  .preloader { display: none !important; }
+  .hero__media, .job__media, .about__media img { clip-path: none !important; }
+  .job__img, .about__media img { scale: 1 !important; }
+  .hero__media img, .job__img, .about__media img { transform: none !important; }
+  .site-header .brand { opacity: 1 !important; }
+  .service__icon path { stroke-dashoffset: 0 !important; }
+  .hero__line > span, .hero__lead, .hero__actions, .hero__facts > div,
+  .trust__rule, .job figcaption {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* =========================================================
+   Bigger screens
+   ========================================================= */
+
+/* Tablets and up (768px+) */
+@media (min-width: 48rem) {
+  :root { --gutter: 2.5rem; }
+  .nav-call__label,
+  .nav-call__number { display: block; }
+  .nav-call__short { display: none; }
+
+  /* No fixed call bar: the phone number is in the header and hero */
+  .site-footer { padding-bottom: var(--space-4); }
+  .callbar { display: none; }
+
+  .section { padding-block: var(--space-6); }
+  .section--rule { padding-top: 0; }  /* keeps the rule flush: .section above would otherwise add padding */
+  .section--rule .container { padding-top: var(--space-6); }
+
+  .trust__inner { padding-block: var(--space-5); }
+  .trust__list { grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+  .trust__list li + li { border-left: 1px solid var(--rule); padding-left: var(--space-3); }
+
+  .about__facts { grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+
+  /* Reviews: the summary sits level with the heading; the three smaller quotes in a row */
+  .reviews__head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); }
+  .reviews__head h2 { margin-bottom: 0; }
+  .reviews__summary { text-align: right; }
+  .reviews { grid-template-columns: repeat(3, 1fr); }
+  .reviews .review { border-bottom: 0; padding-top: var(--space-3); }
+  .reviews .review + .review { border-left: 1px solid var(--rule); padding-left: var(--space-3); }
+  .reviews .review:not(:last-child) { padding-right: var(--space-3); }
+
+  /* Services: two by two, split by a hairline down the middle */
+  .services { grid-template-columns: 1fr 1fr; }
+  .service:nth-child(odd) { padding-right: var(--space-4); border-right: 1px solid var(--rule); }
+  .service:nth-child(even) { padding-left: var(--space-4); }
+  .service:nth-last-child(-n+2) { border-bottom: 0; padding-bottom: 0; }
+}
+
+/* Laptops and up (1024px+) */
+@media (min-width: 64rem) {
+  /* Hero: text on the left half, the photo on the right running to the edge of the screen */
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: clamp(40rem, calc(100svh - 5rem), 54rem);
+    padding-top: 0;
+  }
+  .hero__text {
+    width: auto;
+    margin: 0;
+    /* left edge lines up with the container */
+    padding: var(--space-5) var(--space-5) var(--space-5) max(var(--gutter), (100vw - var(--max-width)) / 2);
+  }
+  .hero h1 { font-size: clamp(3rem, 4.6vw, 5rem); }
+  .hero__media {
+    align-self: stretch;
+    margin: 0;
+    aspect-ratio: auto;
+  }
+  .hero__media figcaption { left: var(--space-3); bottom: var(--space-3); }
+
+  /* Services: the heading on the left, the intro beside it at the baseline */
+  .services__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+  .services__head h2, .services__intro { margin-bottom: 0; }
+  .service { padding-block: var(--space-5); }
+  .service:nth-child(odd) { padding-right: var(--space-5); }
+  .service:nth-child(even) { padding-left: var(--space-5); }
+  .service:nth-last-child(-n+2) { padding-bottom: 0; }
+
+  /* About: portrait on the left (5 of 12), the story beside it, centred on the photo */
+  .about__grid {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  /* Recent jobs: the big photo on the left, as tall as the three beside it together */
+  .jobs {
+    grid-template-columns: 6fr 3fr 3fr;
+    grid-template-areas:
+      "feature wide wide"
+      "feature tallA tallB";
+    gap: var(--space-4) var(--space-3);
+  }
+  .job--feature { grid-area: feature; }
+  .job--wide { grid-area: wide; }
+  .job:nth-child(3) { grid-area: tallA; }
+  .job:nth-child(4) { grid-area: tallB; }
+  .job--wide .job__img { aspect-ratio: 16 / 9; }
+  .job--tall .job__img { aspect-ratio: 1 / 1; }
+  .job--feature figure { display: flex; flex-direction: column; height: 100%; }
+  .job--feature .job__media { flex: 1; min-height: 0; position: relative; }
+  .job--feature .job__img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 30% 50%; }
+
+  .contact {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+  .areas { grid-template-columns: 5fr 7fr; gap: var(--space-6); align-items: start; }
+  .site-footer__inner { grid-template-columns: auto 1fr auto; align-items: end; gap: var(--space-5); }
+  .site-footer__concept { text-align: right; max-width: 40ch; }
+}
+
+
+/* Keeps short ranges like "E10–E17" on one line */
+.nowrap { white-space: nowrap; }

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copper &amp; Bend Plumbing &amp; Heating (concept website)</title>
+  <meta name="description" content="Concept website by Outward Studio for a fictional plumber and heating engineer covering Leyton, Walthamstow, Stratford and Leytonstone. Not a real business.">
+
+  <!-- Link previews (WhatsApp, iMessage, social): says plainly that it's a concept -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Outward Studio">
+  <meta property="og:title" content="Copper &amp; Bend Plumbing &amp; Heating (concept website)">
+  <meta property="og:description" content="A concept website by Outward Studio for a fictional East London plumber. Not a real business.">
+  <meta property="og:url" content="https://joaolovesai.github.io/outward-studio/work/copper-and-bend/">
+  <meta property="og:image" content="https://joaolovesai.github.io/outward-studio/work/copper-and-bend/images/hero-taps-1200.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1149">
+  <meta property="og:image:alt" content="Copper bath taps over a white roll-top bath, with handmade tiles behind">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Structured data (Schema.org). SAMPLE DATA: this is a concept site for a made-up business.
+       The phone number is an Ofcom drama number, there is deliberately no street address,
+       and the page is noindex, so search engines won't show it. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Plumber",
+    "name": "Copper & Bend Plumbing & Heating",
+    "description": "Sample data for a concept website by Outward Studio. Not a real business.",
+    "url": "https://joaolovesai.github.io/outward-studio/work/copper-and-bend/",
+    "image": "https://joaolovesai.github.io/outward-studio/work/copper-and-bend/images/hero-taps-1200.jpg",
+    "telephone": "+44 20 7946 0456",
+    "priceRange": "££",
+    "areaServed": [
+      { "@type": "Place", "name": "Leyton E10" },
+      { "@type": "Place", "name": "Leytonstone E11" },
+      { "@type": "Place", "name": "Stratford E15" },
+      { "@type": "Place", "name": "Walthamstow E17" }
+    ],
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "07:00",
+      "closes": "19:00"
+    }]
+  }
+  </script>
+
+  <!-- This is a made-up business, so ask search engines not to list it -->
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Two fonts from Google Fonts (nothing to install):
+       Fraunces (a soft serif) for headings and the wordmark, Inter (400 and 500) for everything else. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500&display=swap">
+
+  <!-- Lenis smooth scrolling needs its small stylesheet -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Before anything paints, decide how the page opens:
+       - first visit this session: the preloader (html.is-preloading)
+       - later visits: a short hero entrance (html.motion-pending)
+       - "reduce motion": nothing, the page is simply there.
+       Both classes are removed by a timer whatever happens, so the page can never stay covered. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var seen = false;
+      try { seen = sessionStorage.getItem('cb-intro') === '1'; } catch (e) {}
+      if (!seen && window.scrollY === 0 && !location.hash) {
+        root.classList.add('is-preloading');
+        window.cbIntroTimer = setTimeout(function () { root.classList.remove('is-preloading'); }, 2500);
+      } else {
+        root.classList.add('motion-pending');
+        setTimeout(function () { root.classList.remove('motion-pending'); }, 2000);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- One star shape, reused by the trust strip and the reviews -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ PRELOADER ============
+       Only shown on the first visit of a session, and only if the script in the head turned it on.
+       Purely decorative (aria-hidden) and never catches clicks: the real page is underneath. -->
+  <div class="preloader" aria-hidden="true">
+    <svg class="preloader__ghost" viewBox="0 0 160 160">
+      <path d="M20 104 H80 A24 24 0 0 0 104 80 V30"/>
+      <path d="M20 136 H80 A56 56 0 0 0 136 80 V30"/>
+      <path d="M20 104 V136 M104 30 H136"/>
+      <path d="M56 96 V144 M96 54 H144"/>
+    </svg>
+    <!-- A copy of the nav lockup: the script scales it up in the middle, then flies it into the nav -->
+    <div class="brand preloader__brand">
+      <svg class="mark" viewBox="0 0 160 160">
+        <path pathLength="1" d="M20 104 H80 A24 24 0 0 0 104 80 V30"/>
+        <path pathLength="1" d="M20 136 H80 A56 56 0 0 0 136 80 V30"/>
+        <path pathLength="1" d="M20 104 V136 M104 30 H136"/>
+        <path pathLength="1" d="M56 96 V144 M96 54 H144"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Copper &amp; Bend</span>
+        <span class="brand__trade">Plumbing &amp; Heating · E17</span>
+      </span>
+    </div>
+    <div class="preloader__count">
+      <span class="preloader__num">00</span>
+      <span class="preloader__tag">Plumbing &amp; heating · E17</span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <!-- 020 7946 0456 (calls) and 07700 900456 (WhatsApp) are Ofcom numbers reserved for TV and film,
+       so they never reach a real person -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Copper and Bend Plumbing and Heating, back to top">
+        <svg class="mark" viewBox="0 0 160 160" aria-hidden="true">
+          <path pathLength="1" d="M20 104 H80 A24 24 0 0 0 104 80 V30"/>
+          <path pathLength="1" d="M20 136 H80 A56 56 0 0 0 136 80 V30"/>
+          <path pathLength="1" d="M20 104 V136 M104 30 H136"/>
+          <path pathLength="1" d="M56 96 V144 M96 54 H144"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Copper &amp; Bend</span>
+          <span class="brand__trade">Plumbing &amp; Heating · E17</span>
+        </span>
+      </a>
+      <a class="nav-call" href="tel:+442079460456" aria-label="Call Ollie on 020 7946 0456">
+        <span class="nav-call__label">Call Ollie</span>
+        <span class="nav-call__number">020 7946 0456</span>
+        <span class="nav-call__short" aria-hidden="true">Call</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO (text left, photo right) ============ -->
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <h1>
+          <span class="hero__line"><span>Heating and plumbing,</span></span>
+          <span class="hero__line"><span><em>done right.</em></span></span>
+        </h1>
+        <p class="hero__lead">One local plumber for boilers, leaks and bathrooms in <span class="nowrap">E10–E17</span>.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" id="hero-call" href="tel:+442079460456">Call Ollie</a>
+          <a class="button button--quiet" href="https://wa.me/447700900456">WhatsApp a photo</a>
+        </div>
+        <dl class="hero__facts">
+          <div>
+            <dt>Price</dt>
+            <dd>Free quote on WhatsApp from a photo. Fixed before Ollie starts.</dd>
+          </div>
+          <div>
+            <dt>Hours</dt>
+            <dd>Monday to Saturday, 7am to 7pm. Burst pipe or no heating out of hours? The emergency line runs until 10pm, every day.</dd>
+          </div>
+        </dl>
+      </div>
+      <!-- Stock photo: mk. s on Unsplash (Unsplash licence, free to use).
+           The wipe-up entrance only happens if the script runs. -->
+      <figure class="hero__media">
+        <img src="images/hero-taps-1200.jpg"
+             srcset="images/hero-taps-800.jpg 800w, images/hero-taps-1200.jpg 1200w, images/hero-taps-2000.jpg 2000w"
+             sizes="(min-width: 64rem) 50vw, 100vw"
+             alt="Copper bath taps and a hand shower rising over a white roll-top bath, with warm handmade tiles behind and a towel over the edge"
+             width="2000" height="1914" fetchpriority="high">
+        <figcaption>Stock photo · mk. s, Unsplash</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ TRUST STRIP (facts between two ruled lines that draw across) ============ -->
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="container trust__inner">
+        <span class="trust__rule" aria-hidden="true"></span>
+        <h2 class="sr-only" id="trust-title">Why call Ollie</h2>
+        <ul class="trust__list">
+          <li><strong>Gas Safe</strong> <span>Registered engineer, no. 000000</span></li>
+          <li><strong>15 years</strong> <span>In East London homes</span></li>
+          <li><strong>Fixed price</strong> <span>Agreed before work starts</span></li>
+          <li><strong>4.9 <svg class="trust__star" aria-hidden="true"><use href="#star"/></svg><span class="sr-only"> stars</span></strong> <span>From 120 Google reviews</span></li>
+        </ul>
+        <span class="trust__rule" aria-hidden="true"></span>
+        <p class="trust__note">Sample details for a concept site</p>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES (four services, each with a monoline icon that draws in) ============ -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="services__head">
+          <h2 id="services-title">What Ollie does</h2>
+          <p class="services__intro">Four kinds of job, all done by Ollie himself. Every price is fixed in writing before he starts.</p>
+        </div>
+        <ul class="services" role="list">
+          <li class="service">
+            <svg class="service__icon" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M18 8 H46 V46 H18 Z"/><path class="is-accent" pathLength="1" d="M26 16 H38 V24 H26 Z"/><path pathLength="1" d="M27 46 V56"/><path pathLength="1" d="M37 46 V50 A6 6 0 0 0 43 56 H54"/></svg>
+            <h3>Boilers</h3>
+            <p>No hot water, pressure dropping, an error code on the display. Repairs and yearly services for most makes, with a written report after every visit.</p>
+            <p class="service__price">Boiler service from <strong>£85</strong> <span class="service__price-note">Sample price</span></p>
+          </li>
+          <li class="service">
+            <svg class="service__icon" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M8 18 H34 A14 14 0 0 1 48 32 V38"/><path pathLength="1" d="M42 38 H54"/><path class="is-accent" pathLength="1" d="M48 46 Q42 54 48 58 Q54 54 48 46 Z"/></svg>
+            <h3>Leaks and burst pipes</h3>
+            <p>Dripping ceilings, burst pipes and toilets that won't stop running. Same-day visits in the week, and the emergency line runs until 10pm every day.</p>
+            <p class="service__price">Leak repairs from <strong>£95</strong> <span class="service__price-note">Sample price</span></p>
+          </li>
+          <li class="service">
+            <svg class="service__icon" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M6 26 H58"/><path pathLength="1" d="M10 26 V32 A16 16 0 0 0 26 48 H38 A16 16 0 0 0 54 32 V26"/><path pathLength="1" d="M18 46 L15 56 M46 46 L49 56"/><path class="is-accent" pathLength="1" d="M14 26 V14 A6 6 0 0 1 20 8 H26 V12"/></svg>
+            <h3>Bathrooms</h3>
+            <p>A new suite or a full refit, tiled and finished, with Ollie responsible from the first visit to the last. Period features kept where they can be.</p>
+            <p class="service__price">Bathroom refits from <strong>£4,500</strong> <span class="service__price-note">Sample price</span></p>
+          </li>
+          <li class="service">
+            <svg class="service__icon" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M12 22 H52 M12 44 H52"/><path pathLength="1" d="M18 14 V52 M27 14 V52 M36 14 V52 M45 14 V52"/><path class="is-accent" pathLength="1" d="M52 44 H58 V50"/></svg>
+            <h3>Radiators and heating</h3>
+            <p>Cold radiators, power flushes, new valves and thermostats, and moving or adding radiators, including cast-iron columns in older houses.</p>
+            <p class="service__price">New radiator fitted from <strong>£220</strong> <span class="service__price-note">Sample price</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ RECENT JOBS ============ -->
+    <section class="section section--rule" id="jobs" aria-labelledby="jobs-title">
+      <div class="container">
+        <h2 id="jobs-title">Recent jobs</h2>
+        <p class="sample-note">Sample jobs, stock photos</p>
+        <!-- One large photo (the finished bathroom) with three smaller ones beside it.
+             Square-cut photos on stone, no frames: a hairline, the area, then the job.
+             The .job__media box is what wipes up; the image inside settles in scale. -->
+        <ul class="jobs">
+          <li class="job job--feature">
+            <figure>
+              <div class="job__media"><img class="job__img" src="images/job-bathroom.jpg" srcset="images/job-bathroom-800.jpg 800w, images/job-bathroom.jpg 1600w" sizes="(min-width: 64rem) 50vw, 100vw" alt="A newly fitted bathroom with a sage green vanity, brass taps and an arched mirror" width="1600" height="1067" loading="lazy"></div>
+              <figcaption><span class="job__place">Walthamstow, E17</span> <span class="job__title">Bathroom refit</span></figcaption>
+            </figure>
+          </li>
+          <li class="job job--wide">
+            <figure>
+              <div class="job__media"><img class="job__img" src="images/job-1.jpg" alt="Gloved hands working on the inside of a combi boiler" width="1200" height="800" loading="lazy"></div>
+              <figcaption><span class="job__place">Leyton, E10</span> <span class="job__title">Combi boiler swap</span></figcaption>
+            </figure>
+          </li>
+          <li class="job job--tall">
+            <figure>
+              <div class="job__media"><img class="job__img" src="images/job-copper.jpg" alt="Two copper pipes running up through an opened-up lath and plaster wall" width="700" height="1050" loading="lazy"></div>
+              <figcaption><span class="job__place">Stratford, E15</span> <span class="job__title">New copper pipework</span></figcaption>
+            </figure>
+          </li>
+          <li class="job job--tall">
+            <figure>
+              <div class="job__media"><img class="job__img job__img--low" src="images/job-4.jpg" alt="White column radiator under a tall window" width="801" height="1200" loading="lazy"></div>
+              <figcaption><span class="job__place">Leytonstone, E11</span> <span class="job__title">New radiators</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT OLLIE (tools photo + short story) ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <figure class="about__media">
+          <!-- Stock photo: Joao Vitor Marcilio on Unsplash (Unsplash licence). No face on purpose:
+               Ollie is a made-up person, so the photo shows his tools, not a stranger standing in for him. -->
+          <img src="images/about-tools-1050.jpg"
+               srcset="images/about-tools-600.jpg 600w, images/about-tools-1050.jpg 1050w"
+               sizes="(min-width: 64rem) 40vw, 100vw"
+               alt="Two adjustable spanners resting in a patch of sunlight on an old wooden bench"
+               width="1050" height="1400" loading="lazy">
+          <figcaption>Stock photo · Joao Vitor Marcilio, Unsplash</figcaption>
+        </figure>
+        <div class="about__text">
+          <h2 id="about-title">Fifteen years in East London’s terraces</h2>
+          <p class="about__lead">Ollie started as an apprentice with a heating firm in Leyton in 2011, and spent eight years fitting boilers and bathrooms across Walthamstow and Stratford before going on his own.</p>
+          <p>He set up Copper &amp; Bend because he kept being called back to put right rushed jobs: pipes left unclipped, radiators hung crooked, original tiles broken for no good reason. Now it’s just him and the van. He quotes from a photo, fixes the price before he starts, and leaves the room cleaner than he found it.</p>
+          <ul class="about__facts" role="list">
+            <li><span>Trained in</span> Leyton, 2011</li>
+            <li><span>Lives in</span> Walthamstow, E17</li>
+            <li><span>Works</span> On his own, no subcontractors</li>
+          </ul>
+          <p class="about__note">Sample person and details for a concept site</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS (sample): one large quote, three smaller ones under a hairline ============ -->
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="reviews__head">
+          <h2 id="reviews-title">What customers say</h2>
+          <p class="reviews__summary"><strong>4.9</strong> <svg class="reviews__star" aria-hidden="true"><use href="#star"/></svg><span class="sr-only"> stars</span> from 120 Google reviews <span class="reviews__sample">Sample reviews</span></p>
+        </div>
+        <figure class="review review--featured">
+          <p class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></p>
+          <blockquote><p>Came out the same afternoon our boiler gave up. Told us the price before he started, and stuck to it to the penny.</p></blockquote>
+          <figcaption class="review__who">Sarah, Leyton <span>Boiler repair</span></figcaption>
+        </figure>
+        <ul class="reviews" role="list">
+          <li class="review">
+            <p class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></p>
+            <blockquote><p>Tidy, quick, and he explained everything as he went. Kept our original tiles where he could. The bathroom looks brilliant.</p></blockquote>
+            <p class="review__who">Dev, Walthamstow <span>Bathroom refit</span></p>
+          </li>
+          <li class="review">
+            <p class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></p>
+            <blockquote><p>Found a leak two other plumbers had missed. Sent a price from my photo, and it didn’t change.</p></blockquote>
+            <p class="review__who">Maria, Leytonstone <span>Leak repair</span></p>
+          </li>
+          <li class="review">
+            <p class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></p>
+            <blockquote><p>Moved two radiators in our Victorian terrace without lifting half the floor, and left the place spotless.</p></blockquote>
+            <p class="review__who">Tom, Stratford <span>New radiators</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AREAS (a timetable-style list of the four areas) ============ -->
+    <section class="section" id="areas" aria-labelledby="areas-title">
+      <div class="container areas">
+        <div class="areas__head">
+          <h2 id="areas-title">Where Ollie works</h2>
+          <p class="areas__note">Four neighbouring corners of East London, all within twenty minutes of the van. Just outside them? Ask anyway: if Ollie can’t get to you, he’ll say so straight away.</p>
+        </div>
+        <ul class="areas__list" role="list">
+          <li><strong>Leyton</strong> <span>E10</span></li>
+          <li><strong>Walthamstow</strong> <span>E17</span></li>
+          <li><strong>Stratford</strong> <span>E15</span></li>
+          <li><strong>Leytonstone</strong> <span>E11</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT (the one dark block, running on into the footer) ============ -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <div class="contact__direct">
+          <h2 id="contact-title">Send Ollie a photo</h2>
+          <p class="contact__lead">The quickest way to a price: WhatsApp a photo of the problem with your postcode. Ollie replies with a fixed price, usually within the hour.</p>
+          <div class="contact__buttons">
+            <a class="button button--light" href="https://wa.me/447700900456">WhatsApp a photo</a>
+            <a class="button button--outline-light" href="tel:+442079460456">Call 020 7946 0456</a>
+          </div>
+          <dl class="contact__hours">
+            <div><dt>Hours</dt><dd>Monday to Saturday, 7am to 7pm</dd></div>
+            <div><dt>Out of hours</dt><dd>Emergency line for burst pipes, leaks and no heating, until 10pm every day</dd></div>
+          </dl>
+        </div>
+
+        <!-- DEMO FORM: this concept has no backend, so the form sends nothing.
+             The small script at the bottom of the page shows a "demo only" message instead. -->
+        <form class="form" id="demo-form" novalidate>
+          <h3>Or send a message</h3>
+          <p class="form__demo">Demo form: this is a concept site, so nothing is sent.</p>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="postcode">Postcode</label>
+            <input id="postcode" type="text" autocomplete="postal-code" placeholder="e.g. E10 5AB">
+          </div>
+          <div class="field">
+            <label for="problem">What’s the problem?</label>
+            <textarea id="problem" rows="3"></textarea>
+          </div>
+          <button class="button button--light" type="submit" disabled>Send message</button>
+          <p class="form__status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <svg class="mark" viewBox="0 0 160 160" aria-hidden="true">
+          <path d="M20 104 H80 A24 24 0 0 0 104 80 V30"/>
+          <path d="M20 136 H80 A56 56 0 0 0 136 80 V30"/>
+          <path d="M20 104 V136 M104 30 H136"/>
+          <path d="M56 96 V144 M96 54 H144"/>
+        </svg>
+        <p class="site-footer__name">Copper &amp; Bend<span>Plumbing &amp; Heating</span></p>
+      </div>
+      <p>Leyton, Walthamstow, Stratford and Leytonstone<br><a href="tel:+442079460456">020 7946 0456</a></p>
+      <p class="site-footer__concept">Concept website by <a href="../../index.html">Outward Studio</a>. Not a real business: the name, people, reviews, prices and numbers are all samples.</p>
+    </div>
+  </footer>
+
+  <!-- Phones only: call bar fixed to the bottom of the screen -->
+  <a class="callbar" href="tel:+442079460456">
+    <span>Call Ollie</span>
+    <span class="callbar__number">020 7946 0456</span>
+  </a>
+
+  <!-- Motion libraries from jsDelivr (nothing installed): Lenis for smooth scrolling,
+       GSAP + ScrollTrigger for scroll animations, CustomEase for our own easing curve.
+       If any of them fail to load, the page simply shows everything without motion. -->
+  <!-- Demo form, in its own script so nothing else can stop it: the fields have no
+       name attributes (so a browser has nothing to send), the button starts disabled
+       (so nothing submits without JavaScript), and here it is switched on to show a
+       "demo only" message instead of sending. -->
+  <script>
+    (function () {
+      var form = document.getElementById('demo-form');
+      var status = document.getElementById('form-status');
+      form.querySelector('button').disabled = false;
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = 'This is a demo form on a concept website, so nothing was sent.';
+      });
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/CustomEase.min.js"></script>
+
+  <script>
+    // Phone call bar: hidden while the hero's own "Call Ollie" button is on screen,
+    // slides up once you scroll past it. Without JavaScript it simply always shows.
+    (function () {
+      var bar = document.querySelector('.callbar');
+      var heroCall = document.getElementById('hero-call');
+      if (!bar || !heroCall || !('IntersectionObserver' in window)) return;
+      // Start hidden straight away, so the bar never flashes over the hero on load
+      bar.classList.add('is-hidden');
+      bar.setAttribute('aria-hidden', 'true');
+      bar.tabIndex = -1;
+      new IntersectionObserver(function (entries) {
+        var heroVisible = entries[0].isIntersecting;
+        bar.classList.toggle('is-hidden', heroVisible);
+        bar.setAttribute('aria-hidden', heroVisible ? 'true' : 'false');
+        bar.tabIndex = heroVisible ? -1 : 0;
+      }).observe(heroCall);
+    })();
+
+
+    // ===== Motion =====
+    // Everything is visible by default. Motion only starts if the libraries loaded and the
+    // visitor hasn't turned on "reduce motion"; then GSAP hides each item just before animating it in.
+    // Only opacity and transform are animated.
+    (function () {
+      var root = document.documentElement;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !window.gsap || !window.ScrollTrigger || !window.CustomEase) {
+        root.classList.remove('motion-pending', 'is-preloading');
+        return;
+      }
+      gsap.registerPlugin(ScrollTrigger, CustomEase);
+      CustomEase.create('settle', '0.22, 0.7, 0.25, 1');
+
+      // 1. Smooth scrolling (Lenis), kept light: it smooths the wheel, nothing is pinned or hijacked
+      if (window.Lenis) {
+        var lenis = new Lenis({ lerp: 0.12, anchors: true });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      // 2. Hero entrance: the photo wipes up from the bottom, then the headline lines rise
+      //    and the rest of the text follows. Added to a timeline at a given time.
+      var heroMedia = document.querySelector('.hero__media');
+      var heroImg = document.querySelector('.hero__media img');
+      var heroLines = gsap.utils.toArray('.hero__line > span');
+      var heroRest = gsap.utils.toArray('.hero__lead, .hero__actions, .hero__facts > div');
+      function heroIn(tl, at) {
+        tl.fromTo(heroMedia, { clipPath: 'inset(100% 0% 0% 0%)' },
+                  { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.out' }, at)
+          .fromTo(heroImg, { scale: 1.12 }, { scale: 1, duration: 1.4, ease: 'power3.out' }, at)
+          .fromTo(heroLines, { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 0.75, ease: 'settle', stagger: 0.08 }, at + 0.1)
+          .fromTo(heroRest, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'settle', stagger: 0.07 }, at + 0.35);
+        return tl;
+      }
+
+      // Logo draw: inner line, outer line 0.15s behind, then the end caps, then the collars
+      function drawMark(tl, svg, at) {
+        var p = svg.querySelectorAll('path');
+        gsap.set(p, { strokeDasharray: 1, strokeDashoffset: 1 });
+        tl.to(p[0], { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, at)
+          .to(p[1], { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' }, at + 0.15)
+          .to(p[2], { strokeDashoffset: 0, duration: 0.2, ease: 'power2.inOut' }, at + 0.5)
+          .to(p[3], { strokeDashoffset: 0, duration: 0.2, ease: 'power2.inOut' }, at + 0.62);
+        return tl;
+      }
+
+      // Scroll reveals are hidden straight away but only start listening once the hero has
+      // finished, so nothing near the top plays unseen under the preloader or on top of the hero.
+      var revealQueue = [], revealsLive = false;
+      function whenRevealsLive(fn) { if (revealsLive) fn(); else revealQueue.push(fn); }
+      function startReveals() {
+        if (revealsLive) return;
+        revealsLive = true;
+        revealQueue.forEach(function (fn) { fn(); });
+        revealQueue = [];
+      }
+
+      // The preloader only runs if the page really is fresh: loaded quickly, at the top, with
+      // no link target. A slow CDN or a restored scroll position gets the short entrance instead.
+      if (root.classList.contains('is-preloading') &&
+          (performance.now() > 1500 || window.scrollY !== 0 || location.hash)) {
+        root.classList.remove('is-preloading');
+        clearTimeout(window.cbIntroTimer);
+        root.classList.add('motion-pending');
+      }
+
+      if (root.classList.contains('is-preloading')) {
+        // 3a. First visit this session: the preloader
+        try { sessionStorage.setItem('cb-intro', '1'); } catch (e) {}
+        // The intro is starting, so give it a fresh safety timer from now
+        clearTimeout(window.cbIntroTimer);
+        setTimeout(function () { root.classList.remove('is-preloading'); }, 4500);
+        var pre = document.querySelector('.preloader');
+        var ghost = pre.querySelector('.preloader__ghost');
+        var count = pre.querySelector('.preloader__count');
+        var num = pre.querySelector('.preloader__num');
+        var preBrand = pre.querySelector('.preloader__brand');
+        var navBrand = document.querySelector('.site-header .brand');
+
+        // Put the copy exactly over the nav logo, then move and scale it to the middle of the screen.
+        // Flying "home" is then just tweening x, y and scale back to zero / one.
+        var r = navBrand.getBoundingClientRect();
+        var t = navBrand.querySelector('.brand__text').getBoundingClientRect();
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var S = vw >= 768 ? 1.9 : 1.3;
+        var textOffset = (t.left + t.width / 2) - (r.left + r.width / 2);
+        var homeX = r.left + r.width / 2, homeY = r.top + r.height / 2;
+        gsap.set(preBrand, { left: r.left, top: r.top, width: r.width, height: r.height,
+          x: vw / 2 - textOffset * S - homeX, y: vh / 2 - homeY, scale: S, opacity: 1 });
+
+        var counter = { v: 0 };
+        var drift = gsap.to(ghost, { xPercent: -3, yPercent: 2, rotation: -3, duration: 8, ease: 'sine.inOut' });
+        var intro = gsap.timeline({
+          onComplete: function () {
+            root.classList.remove('is-preloading');
+            drift.kill();
+            gsap.set([pre, preBrand, ghost, count], { clearProps: 'all' });
+          }
+        });
+        intro.to(counter, { v: 100, duration: 1, ease: 'power1.inOut',
+          onUpdate: function () { num.textContent = String(Math.round(counter.v)).padStart(2, '0'); } }, 0);
+        // At 100: the elbow draws itself while the lockup slides so the whole thing is centred
+        drawMark(intro, preBrand.querySelector('.mark'), 1.0);
+        intro.to(preBrand, { x: vw / 2 - homeX, duration: 0.85, ease: 'settle' }, 1.0)
+          // Then: counter and ghost go, the stone ground lifts, the photo wipes up
+          // and the logo flies into the nav
+          .to([count, ghost], { opacity: 0, duration: 0.3, ease: 'power1.out' }, 1.85)
+          .to(pre, { backgroundColor: 'rgba(242, 237, 230, 0)', duration: 0.5, ease: 'power1.out' }, 1.9)
+          .to(preBrand, { x: 0, y: 0, scale: 1, duration: 0.8, ease: 'power3.inOut' }, 1.85);
+        heroIn(intro, 1.7);
+        intro.call(startReveals, null, 2.4);
+
+        // Any scroll, tap, click or key press skips straight to the end
+        var skip = function () {
+          ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { window.removeEventListener(e, skip); });
+          if (intro.progress() < 1) intro.progress(1);
+        };
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) {
+          window.addEventListener(e, skip, { passive: true });
+        });
+      } else if (root.classList.contains('motion-pending')) {
+        // 3b. Later visits in the same session: just the hero entrance
+        var tl = gsap.timeline();
+        heroIn(tl, 0);
+        root.classList.remove('motion-pending');
+        gsap.delayedCall(0.5, startReveals);
+      } else {
+        startReveals();
+      }
+
+      // Reveal helper: plays once on the way in. ScrollTrigger also fires it if the visitor
+      // jumps straight past (fast scrolling or a link), so nothing is left hidden.
+      function onScroll(trigger, play, start) {
+        whenRevealsLive(function () {
+          ScrollTrigger.create({
+            trigger: trigger, start: start || 'top 95%', once: true,
+            onEnter: play
+          });
+        });
+      }
+
+      // 3b. Trust strip: the two lines draw across from the left, the lower one just behind
+      var rules = gsap.utils.toArray('.trust__rule');
+      if (rules.length) {
+        gsap.set(rules, { scaleX: 0 });
+        onScroll(rules[0], function () {
+          gsap.to(rules, { scaleX: 1, duration: 1.1, ease: 'power2.inOut', stagger: 0.15 });
+        });
+      }
+
+      // 3c. Service icons: each line draws itself like the logo, one stroke after another,
+      //     the terracotta detail last. Plain ease-out, about 1s in all.
+      gsap.utils.toArray('.service__icon').forEach(function (icon) {
+        var paths = icon.querySelectorAll('path');
+        gsap.set(paths, { strokeDasharray: 1, strokeDashoffset: 1 });
+        onScroll(icon, function () {
+          gsap.to(paths, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out', stagger: 0.14, delay: 0.1 });
+        }, 'top 90%');
+      });
+
+      // 3d. About photo: wipes up from the bottom like the hero and job photos
+      var aboutMedia = document.querySelector('.about__media');
+      if (aboutMedia) {
+        var aboutImg = aboutMedia.querySelector('img');
+        gsap.set(aboutImg, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.12 });
+        onScroll(aboutMedia, function () {
+          gsap.to(aboutImg, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.out' });
+          gsap.to(aboutImg, { scale: 1, duration: 1.4, ease: 'power3.out' });
+        }, 'top 85%');
+      }
+
+      // 5. Recent jobs: each photo wipes up from the bottom like the hero photo, the image
+      //    settling from a slight zoom, and its caption rises just after. Side-by-side photos
+      //    follow one another.
+      var jobMedia = gsap.utils.toArray('.job__media');
+      var jobImgs = gsap.utils.toArray('.job__img');
+      var jobCaps = gsap.utils.toArray('.job figcaption');
+      gsap.set(jobMedia, { clipPath: 'inset(100% 0% 0% 0%)' });
+      gsap.set(jobImgs, { scale: 1.12 });
+      gsap.set(jobCaps, { opacity: 0, y: 14 });
+      whenRevealsLive(function () {
+        ScrollTrigger.batch('.job', {
+          start: 'top 90%', once: true, interval: 0.05,
+          onEnter: function (batch) {
+            batch.forEach(function (job, i) {
+              var at = i * 0.12;
+              gsap.to(job.querySelector('.job__media'), { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.out', delay: at });
+              gsap.to(job.querySelector('.job__img'), { scale: 1, duration: 1.4, ease: 'power3.out', delay: at });
+              gsap.to(job.querySelector('figcaption'), { opacity: 1, y: 0, duration: 0.5, ease: 'settle', delay: at + 0.35 });
+            });
+          }
+        });
+      });
+
+      // Safety net: anything already above the screen once the page has loaded
+      // (e.g. a refresh halfway down) is shown straight away
+      window.addEventListener('load', function () {
+        ScrollTrigger.refresh();
+        document.querySelectorAll('.job figcaption')
+          .forEach(function (el) {
+            if (el.getBoundingClientRect().bottom < 0) {
+              gsap.killTweensOf(el);
+              gsap.set(el, { opacity: 1, y: 0 });
+            }
+          });
+        document.querySelectorAll('.trust__rule').forEach(function (rule) {
+          if (rule.getBoundingClientRect().bottom < 0) {
+            gsap.killTweensOf(rule);
+            gsap.set(rule, { scaleX: 1 });
+          }
+        });
+        document.querySelectorAll('.service__icon').forEach(function (icon) {
+          if (icon.getBoundingClientRect().bottom < 0) {
+            gsap.killTweensOf(icon.querySelectorAll('path'));
+            gsap.set(icon.querySelectorAll('path'), { strokeDashoffset: 0 });
+          }
+        });
+        if (aboutMedia && aboutMedia.getBoundingClientRect().bottom < 0) {
+          gsap.killTweensOf(aboutMedia.querySelector('img'));
+          gsap.set(aboutMedia.querySelector('img'), { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 });
+        }
+        document.querySelectorAll('.job').forEach(function (job) {
+          if (job.getBoundingClientRect().bottom < 0) {
+            gsap.killTweensOf([job.querySelector('.job__media'), job.querySelector('.job__img')]);
+            gsap.set(job.querySelector('.job__media'), { clipPath: 'inset(0% 0% 0% 0%)' });
+            gsap.set(job.querySelector('.job__img'), { scale: 1 });
+          }
+        });
+      });
+    })();
+
+  </script>
+
+</body>
+</html>
